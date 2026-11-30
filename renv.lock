@@ -3429,7 +3429,7 @@
       "Author": "Tim de Jong [aut], Don van den Bergh [ctb, cre], František Bartoš [ctb]",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
-      "RemoteUsername": "FBartos",
+      "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspTools",
       "RemoteRef": "7cbb5c86415a375dd85afdf93d527fc040f697ef",
       "RemoteSha": "7cbb5c86415a375dd85afdf93d527fc040f697ef"
