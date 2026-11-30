@@ -1,0 +1,51 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "facGender": "f",
+      "lowerCI": 0.3207393529841083,
+      "mean": 0.4591276742821661,
+      "upperCI": 0.6027104558944669
+    },
+    {
+      "facGender": "m",
+      "lowerCI": 0.23243785533437428,
+      "mean": 0.35685252199970074,
+      "upperCI": 0.49883212989200815
+    }
+  ],
+  "footnotes": [],
+  "name": "EstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "facGender",
+        "title": "facGender",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Means and Confidence Intervals"
+}

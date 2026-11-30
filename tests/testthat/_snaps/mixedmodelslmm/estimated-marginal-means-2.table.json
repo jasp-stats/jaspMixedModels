@@ -1,0 +1,190 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "contBinom": "0",
+      "contGamma": -2.8707548076633977,
+      "df": 53.35049003614257,
+      "estimate": 0.1612719448666722,
+      "lowerCI": -0.7797377641161344,
+      "number": 1,
+      "pval": 0.07954386474427379,
+      "se": 0.4692289173933251,
+      "stat": -1.787460286532756,
+      "upperCI": 1.1022816538494788,
+      "vovkSellke": 1.8269642567121558
+    },
+    {
+      "contBinom": "0",
+      "contGamma": 2.03296079621,
+      "df": 3.3947309158736156,
+      "estimate": -0.0686383229161619,
+      "lowerCI": -0.5121024056913513,
+      "number": 2,
+      "pval": 0.0036279339001977526,
+      "se": 0.14866336939470048,
+      "stat": -7.1883095833710895,
+      "upperCI": 0.37482575985902755,
+      "vovkSellke": 18.04596090634357
+    },
+    {
+      "contBinom": "0",
+      "contGamma": 6.936676400083398,
+      "df": 54.882048701331485,
+      "estimate": -0.298548590698996,
+      "lowerCI": -1.2227666902859173,
+      "number": 3,
+      "pval": 0.006744699555139915,
+      "se": 0.46115409241172106,
+      "stat": -2.8158669999173385,
+      "upperCI": 0.6256695088879255,
+      "vovkSellke": 10.910883469938787
+    },
+    {
+      "contBinom": "1",
+      "contGamma": -2.8707548076633977,
+      "df": 74.20448795934988,
+      "estimate": 0.3270578989274869,
+      "lowerCI": -1.554836961459696,
+      "number": 4,
+      "pval": 0.4784043867079908,
+      "se": 0.9445118938188208,
+      "stat": -0.7124760476564195,
+      "upperCI": 2.20895275931467,
+      "vovkSellke": 1
+    },
+    {
+      "contBinom": "1",
+      "contGamma": 2.03296079621,
+      "df": 17.615694228367293,
+      "estimate": -0.17001146457802674,
+      "lowerCI": -0.5536482592831886,
+      "number": 5,
+      "pval": 5.3762191651081765e-06,
+      "se": 0.18231849045124668,
+      "stat": -6.417404299926982,
+      "upperCI": 0.21362533012713514,
+      "vovkSellke": 5639.512418794883
+    },
+    {
+      "contBinom": "1",
+      "contGamma": 6.936676400083398,
+      "df": 75.07214913260384,
+      "estimate": -0.6670808280835403,
+      "lowerCI": -2.59441773596485,
+      "number": 6,
+      "pval": 0.0889921442497099,
+      "se": 0.9675042339895408,
+      "stat": -1.7230734187170103,
+      "upperCI": 1.260256079797769,
+      "vovkSellke": 1.7087588787286467
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Results are averaged over the levels of: facExperim, facGender."
+    },
+    {
+      "cols": [
+        "pval"
+      ],
+      "myOrder": 31,
+      "rows": null,
+      "symbol": "†",
+      "text": "P-values correspond to test of null hypothesis against 1."
+    },
+    {
+      "cols": [
+        "vovkSellke"
+      ],
+      "myOrder": 32,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value, the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "EMMsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "number",
+        "title": "Row",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "contGamma",
+        "title": "contGamma",
+        "type": "number"
+      },
+      {
+        "name": "contBinom",
+        "title": "contBinom",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        ".footnotes": [
+          1
+        ],
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        ".footnotes": [
+          2
+        ],
+        "format": "sf:4;dp:3",
+        "name": "vovkSellke",
+        "title": "VS-MPR",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Marginal Means"
+}

@@ -28,11 +28,11 @@ test_that("MixedModelsGLMM results match", {
 
   snapshotTableNode <- results[["results"]][["ANOVAsummary"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "anov-asummary")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "anova-summary")
 
   snapshotTableNode <- results[["results"]][["EMMsummary"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "em-msummary")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "estimated-marginal-means")
 
   snapshotTableNode <- results[["results"]][["contrastsMeans"]]
   table <- snapshotTableNode[["data"]]

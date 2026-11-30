@@ -1,0 +1,219 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df": 43.28494428425315,
+      "estimate": 0.03136911151750707,
+      "pval": 0.8988654579696664,
+      "se": 0.2453724480031782,
+      "stat": 0.12784284369653742,
+      "term": "Intercept",
+      "vovkSellke": 1
+    },
+    {
+      "df": 78.49072720231692,
+      "estimate": -0.07412538674899025,
+      "pval": 0.4908813697362838,
+      "se": 0.10709332635925965,
+      "stat": -0.6921569183529345,
+      "term": "contGamma",
+      "vovkSellke": 1
+    },
+    {
+      "df": 75.87810154047001,
+      "estimate": -0.004692249213822387,
+      "pval": 0.9842436790087765,
+      "se": 0.2368136148107741,
+      "stat": -0.019814102401045346,
+      "term": "contBinom (1)",
+      "vovkSellke": 1
+    },
+    {
+      "df": 26.23264881871371,
+      "estimate": 0.08540894891586537,
+      "pval": 0.7452252302279943,
+      "se": 0.2600854095929668,
+      "stat": 0.3283880823977409,
+      "term": "facExperim (1)",
+      "vovkSellke": 1
+    },
+    {
+      "df": 45.86230518602875,
+      "estimate": -0.2949530228228342,
+      "pval": 0.22321343589118003,
+      "se": 0.23887720349082858,
+      "stat": -1.2347474707194426,
+      "term": "facGender (1)",
+      "vovkSellke": 1.0990108420158264
+    },
+    {
+      "df": 76.91209563838811,
+      "estimate": 0.02724047613116604,
+      "pval": 0.7947345089262108,
+      "se": 0.10434071720623124,
+      "stat": 0.26107234894048853,
+      "term": "contGamma ✻ contBinom (1)",
+      "vovkSellke": 1
+    },
+    {
+      "df": 78.81282255926293,
+      "estimate": -0.018256234116560802,
+      "pval": 0.8640443247645091,
+      "se": 0.10627171556211093,
+      "stat": -0.17178826953151868,
+      "term": "contGamma ✻ facExperim (1)",
+      "vovkSellke": 1
+    },
+    {
+      "df": 78.83253549375225,
+      "estimate": 0.2964617013510921,
+      "pval": 0.21696288235381356,
+      "se": 0.2381965836138314,
+      "stat": 1.2446093762273316,
+      "term": "contBinom (1) ✻ facExperim (1)",
+      "vovkSellke": 1.1096562987645142
+    },
+    {
+      "df": 79.0828813063371,
+      "estimate": 0.04512494519351571,
+      "pval": 0.6689320912937962,
+      "se": 0.10513307634488234,
+      "stat": 0.42921739534650555,
+      "term": "contGamma ✻ facGender (1)",
+      "vovkSellke": 1
+    },
+    {
+      "df": 78.06084012683883,
+      "estimate": -0.14189875767757176,
+      "pval": 0.5475479827720112,
+      "se": 0.23490406757392088,
+      "stat": -0.6040710965250454,
+      "term": "contBinom (1) ✻ facGender (1)",
+      "vovkSellke": 1
+    },
+    {
+      "df": 78.55870137907425,
+      "estimate": -0.5288185551579717,
+      "pval": 0.02761312231961689,
+      "se": 0.23560543516891577,
+      "stat": -2.244509150558597,
+      "term": "facExperim (1) ✻ facGender (1)",
+      "vovkSellke": 3.711593268987418
+    },
+    {
+      "df": 79.98015845139363,
+      "estimate": -0.1310063046764362,
+      "pval": 0.21749704261049702,
+      "se": 0.10539469618695979,
+      "stat": -1.243006616234691,
+      "term": "contGamma ✻ contBinom (1) ✻ facExperim (1)",
+      "vovkSellke": 1.1087152340359177
+    },
+    {
+      "df": 79.57746633385173,
+      "estimate": 0.07152935550679433,
+      "pval": 0.4962420547872267,
+      "se": 0.10464323261237334,
+      "stat": 0.6835545282871592,
+      "term": "contGamma ✻ contBinom (1) ✻ facGender (1)",
+      "vovkSellke": 1
+    },
+    {
+      "df": 77.71670758240899,
+      "estimate": 0.21788586149386593,
+      "pval": 0.04017546923806157,
+      "se": 0.10440633207275372,
+      "stat": 2.0869027497492776,
+      "term": "contGamma ✻ facExperim (1) ✻ facGender (1)",
+      "vovkSellke": 2.8485989338820947
+    },
+    {
+      "df": 76.97558382967657,
+      "estimate": 0.28263196853041916,
+      "pval": 0.23239068981939381,
+      "se": 0.23480087526700277,
+      "stat": 1.2037091778683766,
+      "term": "contBinom (1) ✻ facExperim (1) ✻ facGender (1)",
+      "vovkSellke": 1.0847550996448707
+    },
+    {
+      "df": 77.32073220955837,
+      "estimate": -0.17227443006305057,
+      "pval": 0.1021073635968836,
+      "se": 0.10413319736909944,
+      "stat": -1.6543660851248518,
+      "term": "contGamma ✻ contBinom (1) ✻ facExperim (1) ✻ facGender (1)",
+      "vovkSellke": 1.5790072348422561
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with sum contrast coding. Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+    },
+    {
+      "cols": [
+        "vovkSellke"
+      ],
+      "myOrder": 20,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value, the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "FEsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "term",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        ".footnotes": [
+          1
+        ],
+        "format": "sf:4;dp:3",
+        "name": "vovkSellke",
+        "title": "VS-MPR",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fixed Effects Estimates"
+}

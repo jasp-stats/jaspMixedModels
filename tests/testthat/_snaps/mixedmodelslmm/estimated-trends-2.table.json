@@ -1,0 +1,170 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df": 56.753199647101965,
+      "facExperim": "control",
+      "facGender": "f",
+      "lowerCI": -0.22965808254099632,
+      "number": 1,
+      "pval": 1.2014020242922941e-45,
+      "se": 0.19987837550992896,
+      "slope": 0.1706291858218312,
+      "stat": -44.17371709997498,
+      "upperCI": 0.5709164541846588,
+      "vovkSellke": 2.960456672927065e+42
+    },
+    {
+      "df": 65.50323425211181,
+      "facExperim": "experimental",
+      "facGender": "f",
+      "lowerCI": -0.965739613506464,
+      "number": 2,
+      "pval": 3.2419166860938677e-35,
+      "se": 0.36913670149104516,
+      "slope": -0.22863006893278048,
+      "stat": -25.000575753252907,
+      "upperCI": 0.508479475640903,
+      "vovkSellke": 1.428910021832715e+32
+    },
+    {
+      "df": 16.59550032038048,
+      "facExperim": "control",
+      "facGender": "m",
+      "lowerCI": -0.868479457489792,
+      "number": 3,
+      "pval": 1.1259478212014902e-17,
+      "se": 0.2427389817330674,
+      "slope": -0.355392427552934,
+      "stat": -38.54095605394263,
+      "upperCI": 0.15769460238392408,
+      "vovkSellke": 837222256255927
+    },
+    {
+      "df": 25.217659242526548,
+      "facExperim": "experimental",
+      "facGender": "m",
+      "lowerCI": -0.20678469929444665,
+      "number": 4,
+      "pval": 4.435496625603427e-28,
+      "se": 0.1572284836218931,
+      "slope": 0.1168917636679212,
+      "stat": -56.498085026975104,
+      "upperCI": 0.44056822663028905,
+      "vovkSellke": 1.3168663306668045e+25
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "Warning:",
+      "text": "Estimation of degrees of freedom disabled (i.e., asymptotic results shown), because the number of observations is large. To force estimation, check corresponding option."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Results are averaged over the levels of: contBinom."
+    },
+    {
+      "cols": [
+        "pval"
+      ],
+      "myOrder": 31,
+      "rows": null,
+      "symbol": "†",
+      "text": "P-values correspond to test of null hypothesis against 9."
+    },
+    {
+      "cols": [
+        "vovkSellke"
+      ],
+      "myOrder": 32,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value, the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "trendsSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "number",
+        "title": "Row",
+        "type": "integer"
+      },
+      {
+        "name": "facExperim",
+        "title": "facExperim",
+        "type": "string"
+      },
+      {
+        "name": "facGender",
+        "title": "facGender",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "slope",
+        "title": "contGamma (slope)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        ".footnotes": [
+          2
+        ],
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        ".footnotes": [
+          3
+        ],
+        "format": "sf:4;dp:3",
+        "name": "vovkSellke",
+        "title": "VS-MPR",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Trends"
+}

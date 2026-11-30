@@ -1,0 +1,118 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Variable1": "1",
+      "Variable7": 0.13434655680276109,
+      "estimate": 0.6765263700025705,
+      "lowerCI": 0.5261843685898348,
+      "number": 1,
+      "se": 0.07067946640230734,
+      "upperCI": 0.797521370376014
+    },
+    {
+      "Variable1": "2",
+      "Variable7": 0.13434655680276109,
+      "estimate": 0.6901127817333019,
+      "lowerCI": 0.5548333748914138,
+      "number": 2,
+      "se": 0.06333205313494597,
+      "upperCI": 0.7991634405227616
+    },
+    {
+      "Variable1": "1",
+      "Variable7": 0.5277841839433334,
+      "estimate": 0.4807646194067281,
+      "lowerCI": 0.3618603117588179,
+      "number": 3,
+      "se": 0.06244933142539421,
+      "upperCI": 0.6018884580636601
+    },
+    {
+      "Variable1": "2",
+      "Variable7": 0.5277841839433334,
+      "estimate": 0.538673321089017,
+      "lowerCI": 0.42359041758297183,
+      "number": 4,
+      "se": 0.05871079222119949,
+      "upperCI": 0.6497765733961224
+    },
+    {
+      "Variable1": "1",
+      "Variable7": 0.9212218110839057,
+      "estimate": 0.2907358587343609,
+      "lowerCI": 0.1833746275537482,
+      "number": 5,
+      "se": 0.06331942358396751,
+      "upperCI": 0.4280096266869002
+    },
+    {
+      "Variable1": "2",
+      "Variable7": 0.9212218110839057,
+      "estimate": 0.3797426101607919,
+      "lowerCI": 0.24989169197147826,
+      "number": 6,
+      "se": 0.07313223640132517,
+      "upperCI": 0.5294429734192306
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Results are on the response scale."
+    }
+  ],
+  "name": "EMMsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "number",
+        "title": "Row",
+        "type": "integer"
+      },
+      {
+        "name": "Variable1",
+        "title": "Variable1",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Variable7",
+        "title": "Variable7",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Marginal Means"
+}

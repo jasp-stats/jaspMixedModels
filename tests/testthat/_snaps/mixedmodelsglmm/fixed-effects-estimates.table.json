@@ -1,0 +1,79 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "estimate": 1.0186036837063626,
+      "pval": 0.00012805277324823776,
+      "se": 0.265941895068324,
+      "stat": 3.8301738183999547,
+      "term": "Intercept"
+    },
+    {
+      "estimate": -0.002509931835607251,
+      "pval": 0.9914263927247602,
+      "se": 0.23357698299310728,
+      "stat": -0.010745629999345087,
+      "term": "Variable1 (1)"
+    },
+    {
+      "estimate": -1.8560465244809947,
+      "pval": 7.524572266668019e-08,
+      "se": 0.3451072904116041,
+      "stat": -5.378172458389149,
+      "term": "Variable7"
+    },
+    {
+      "estimate": -0.2150145247970751,
+      "pval": 0.5288076475524099,
+      "se": 0.3413865339613957,
+      "stat": -0.6298271999837849,
+      "term": "Variable1 (1) ✻ Variable7"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with sum contrast coding. Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+    }
+  ],
+  "name": "FEsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "term",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fixed Effects Estimates"
+}

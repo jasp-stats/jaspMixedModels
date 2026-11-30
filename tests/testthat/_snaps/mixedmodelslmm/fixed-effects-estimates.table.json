@@ -1,0 +1,153 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df": 16.230608953617388,
+      "estimate": 1.1911602963517518,
+      "pval": 2.1886979896083285e-08,
+      "se": 0.1183346267070593,
+      "stat": 10.066033328524394,
+      "term": "Intercept"
+    },
+    {
+      "df": 35.30322973660493,
+      "estimate": -0.10561007076350613,
+      "pval": 0.21394508612402807,
+      "se": 0.08344657080910486,
+      "stat": -1.2656010874922976,
+      "term": "Variable1 (1)"
+    },
+    {
+      "df": 277.8126041786697,
+      "estimate": -0.1279372643067906,
+      "pval": 0.23763044490120552,
+      "se": 0.10810254826918529,
+      "stat": -1.1834805594796436,
+      "term": "Variable2 (1)"
+    },
+    {
+      "df": 276.61038039587214,
+      "estimate": 0.1531383471923128,
+      "pval": 0.1511829000971226,
+      "se": 0.10639432232204882,
+      "stat": 1.439346986287227,
+      "term": "Variable2 (2)"
+    },
+    {
+      "df": 282.16667998996945,
+      "estimate": -1.779382742683867,
+      "pval": 1.0583624178669534e-37,
+      "se": 0.11884298743137374,
+      "stat": -14.972551440709763,
+      "term": "Variable7"
+    },
+    {
+      "df": 277.43745230871576,
+      "estimate": -0.02140411225407248,
+      "pval": 0.8432870084448201,
+      "se": 0.10816933424424074,
+      "stat": -0.1978759729235562,
+      "term": "Variable1 (1) ✻ Variable2 (1)"
+    },
+    {
+      "df": 274.50441270623566,
+      "estimate": -0.014031579737745332,
+      "pval": 0.895493628531909,
+      "se": 0.10672201592534111,
+      "stat": -0.13147783628413956,
+      "term": "Variable1 (1) ✻ Variable2 (2)"
+    },
+    {
+      "df": 262.9586082662771,
+      "estimate": 0.10629012946968867,
+      "pval": 0.3637819409746187,
+      "se": 0.11683308781045859,
+      "stat": 0.9097605093013202,
+      "term": "Variable1 (1) ✻ Variable7"
+    },
+    {
+      "df": 280.7689698886689,
+      "estimate": 0.2155475192015632,
+      "pval": 0.18744514289852549,
+      "se": 0.16312106833365198,
+      "stat": 1.3213959508938284,
+      "term": "Variable2 (1) ✻ Variable7"
+    },
+    {
+      "df": 278.7647021871891,
+      "estimate": -0.06707389352665856,
+      "pval": 0.6850118146991313,
+      "se": 0.1651832089029988,
+      "stat": -0.4060575767482918,
+      "term": "Variable2 (2) ✻ Variable7"
+    },
+    {
+      "df": 280.57815331678637,
+      "estimate": -0.03154288551206253,
+      "pval": 0.8469587863020052,
+      "se": 0.16328345812858214,
+      "stat": -0.19317869595353132,
+      "term": "Variable1 (1) ✻ Variable2 (1) ✻ Variable7"
+    },
+    {
+      "df": 276.2718496574473,
+      "estimate": 0.08122768066846696,
+      "pval": 0.6250685936235281,
+      "se": 0.1660324231055155,
+      "stat": 0.4892278215854613,
+      "term": "Variable1 (1) ✻ Variable2 (2) ✻ Variable7"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with sum contrast coding. Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+    }
+  ],
+  "name": "FEsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "term",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fixed Effects Estimates"
+}

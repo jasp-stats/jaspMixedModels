@@ -324,165 +324,63 @@ context("Linear Mixed Models")
 
 
   test_that("ANOVA Summary table results match", {
-    table <- results[["results"]][["ANOVAsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("1, 35.30", "Variable1", 0.213945078054209, 1.60174616940147,
-                                        "2, 277.59", "Variable2", 0.309343042485159, 1.17827777546627,
-                                        "1, 282.17", "Variable7", 1.05836297841345e-37, 224.177295418877,
-                                        "2, 277.57", "Variable1<unicode><unicode><unicode>Variable2",
-                                        0.945697296669635, 0.0558439754925916, "1, 262.96", "Variable1<unicode><unicode><unicode>Variable7",
-                                        0.363781953823721, 0.827664139846734, "2, 280.56", "Variable2<unicode><unicode><unicode>Variable7",
-                                        0.400279660081596, 0.918586340240702, "2, 280.51", "Variable1<unicode><unicode><unicode>Variable2<unicode><unicode><unicode>Variable7",
-                                        0.885178421723061, 0.122019094979098))
+    table <- results[["results"]][["ANOVAsummary"]]
+    jaspTools::expect_snapshot_table(table, "anova-summary")
   })
 
   test_that("Estimated Marginal Means table results match", {
-    table <- results[["results"]][["EMMsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, 1, 0.134346556802761, 0.736155006201862, 0.342393423701632,
-                                        1, 0.000248073210555289, 0.200902458211565, 3.66424090951958,
-                                        1.12991658870209, 2, 1, 0.134346556802761, 0.970099302524613,
-                                        0.635342206174057, 2, 1.34837403764265e-08, 0.170797575359076,
-                                        5.67981893469579, 1.30485639887517, 1, 2, 0.134346556802761,
-                                        1.00178427381358, 0.616871475069543, 3, 3.37766585957781e-07,
-                                        0.196387689661736, 5.10105432544716, 1.38669707255761, 2, 2,
-                                        0.134346556802761, 1.19068283055357, 0.864944840125712, 4, 7.81661362562319e-13,
-                                        0.166195906147886, 7.16433309430655, 1.51642082098142, 1, 3,
-                                        0.134346556802761, 0.844388701356924, 0.450412814048416, 5,
-                                        2.66100137260325e-05, 0.201011799408632, 4.20069221727819, 1.23836458866543,
-                                        2, 3, 0.134346556802761, 0.969527995376983, 0.647253028619123,
-                                        6, 3.71672516615009e-09, 0.164429024869806, 5.89633123558722,
-                                        1.29180296213484, 1, 1, 0.527784183943333, 0.150291764934123,
-                                        -0.157327577404923, 7, 0.33828062857611, 0.156951528071693,
-                                        0.957568026132707, 0.457911107273169, 2, 1, 0.527784183943333,
-                                        0.325419304660903, 0.0636346562238179, 8, 0.0148345838940844,
-                                        0.13356605044889, 2.43639235844161, 0.587203953097988, 1, 2,
-                                        0.527784183943333, 0.349095318512296, 0.0429110530350465, 9,
-                                        0.0254404251175091, 0.156219332545083, 2.23464863679116, 0.655279583989545,
-                                        2, 2, 0.527784183943333, 0.390440750717584, 0.126863453705241,
-                                        10, 0.00369226595348432, 0.134480683875524, 2.90332216840136,
-                                        0.654018047729927, 1, 3, 0.527784183943333, 0.108168134737725,
-                                        -0.199035981744495, 11, 0.490122936314294, 0.156739674251878,
-                                        0.690113305734582, 0.415372251219945, 2, 3, 0.527784183943333,
-                                        0.188766091926349, -0.0741969072013631, 12, 0.159443399709109,
-                                        0.134167260828225, 1.40694600725305, 0.451729091054061, 1, 1,
-                                        0.921221811083906, -0.435571476333615, -0.793523489764854, 13,
-                                        0.0170805669841959, 0.182631934185893, -2.38496886251156, -0.0776194629023758,
-                                        2, 1, 0.921221811083906, -0.319260693202807, -0.66519969409243,
-                                        14, 0.0704798360881783, 0.176502733528956, -1.80881444054481,
-                                        0.0266783076868157, 1, 2, 0.921221811083906, -0.303593636788984,
-                                        -0.677701723400159, 15, 0.111713908535933, 0.190874980133356,
-                                        -1.59053657308505, 0.0705144498221917, 2, 2, 0.921221811083906,
-                                        -0.4098013291184, -0.777150910375174, 16, 0.0287818326861408,
-                                        0.187426699752843, -2.18646185233374, -0.0424517478616264, 1,
-                                        3, 0.921221811083906, -0.628052431881474, -0.990856730839675,
-                                        17, 0.00069155877166049, 0.185107635558589, -3.3929039717148,
-                                        -0.265248132923273, 2, 3, 0.921221811083906, -0.591995811524284,
-                                        -0.947636646709221, 18, 0.00110420758749543, 0.181452739943277,
-                                        -3.26253443022874, -0.236354976339348))
+    table <- results[["results"]][["EMMsummary"]]
+    jaspTools::expect_snapshot_table(table, "estimated-marginal-means")
   })
 
   test_that("Estimated Means and Confidence Intervals table results match", {
-    table <- results[["results"]][["EstimatesTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, 1, -0.177418257095192, 0.150291764934123, 0.478001786963439,
-                                        2, 1, 0.0517368457565581, 0.325419304660903, 0.599101763565247,
-                                        1, 2, 0.0225417565025579, 0.349095318512296, 0.675648880522034,
-                                        2, 2, 0.115142857421496, 0.390440750717584, 0.665738644013672,
-                                        1, 3, -0.219231561530436, 0.108168134737725, 0.435567831005885,
-                                        2, 3, -0.0860428729184415, 0.188766091926349, 0.463575056771139
-                                   ))
+    table <- results[["results"]][["EstimatesTable"]]
+    jaspTools::expect_snapshot_table(table, "estimated-means-and-confidence-intervals")
   })
 
   test_that("Fixed Effects Estimates table results match", {
-    table <- results[["results"]][["FEsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(16.2306089536174, 1.19116029635175, 2.18869798960833e-08, 0.118334626707059,
-                                        10.0660333285244, "Intercept", 35.3032297366049, -0.105610070763506,
-                                        0.213945086124028, 0.0834465708091049, -1.2656010874923, "Variable1 (1)",
-                                        277.81260417867, -0.127937264306791, 0.237630444901206, 0.108102548269185,
-                                        -1.18348055947964, "Variable2 (1)", 276.610380395872, 0.153138347192313,
-                                        0.151182900097123, 0.106394322322049, 1.43934698628723, "Variable2 (2)",
-                                        282.166679989969, -1.77938274268387, 1.05836241786697e-37, 0.118842987431374,
-                                        -14.9725514407098, "Variable7", 277.437452308716, -0.0214041122540725,
-                                        0.84328700844482, 0.108169334244241, -0.197875972923556, "Variable1 (1)<unicode><unicode><unicode>Variable2 (1)",
-                                        274.504412706236, -0.0140315797377453, 0.895493628531909, 0.106722015925341,
-                                        -0.13147783628414, "Variable1 (1)<unicode><unicode><unicode>Variable2 (2)",
-                                        262.958608266277, 0.106290129469689, 0.363781940974619, 0.116833087810459,
-                                        0.90976050930132, "Variable1 (1)<unicode><unicode><unicode>Variable7",
-                                        280.768969888669, 0.215547519201563, 0.187445142898525, 0.163121068333652,
-                                        1.32139595089383, "Variable2 (1)<unicode><unicode><unicode>Variable7",
-                                        278.764702187189, -0.0670738935266586, 0.685011814699131, 0.165183208902999,
-                                        -0.406057576748292, "Variable2 (2)<unicode><unicode><unicode>Variable7",
-                                        280.578153316786, -0.0315428855120625, 0.846958786302005, 0.163283458128582,
-                                        -0.193178695953531, "Variable1 (1)<unicode><unicode><unicode>Variable2 (1)<unicode><unicode><unicode>Variable7",
-                                        276.271849657447, 0.081227680668467, 0.625068593623528, 0.166032423105515,
-                                        0.489227821585461, "Variable1 (1)<unicode><unicode><unicode>Variable2 (2)<unicode><unicode><unicode>Variable7"
-                                   ))
+    table <- results[["results"]][["FEsummary"]]
+    jaspTools::expect_snapshot_table(table, "fixed-effects-estimates")
   })
 
   test_that("Variable0: Random Effect Estimates table results match", {
-    table <- results[["results"]][["REEstimatesSummary"]][["collection"]][["REEstimatesSummary_REEstimates1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.402775358291333, 0.142689540606, 1, -0.106160422159156, 0.0324230307761484,
-                                        2, -0.0831533638398433, 0.0202788224676554, 3, 0.0760706510403953,
-                                        -0.036860778559647, 4, 0.0307796094651438, 0.0141641809314601,
-                                        5, 0.201686511007182, 0.00302378484776545, 6, 0.247309398961227,
-                                        0.0493268239762933, 7, -0.48908276442082, -0.0653495722257102,
-                                        8, -0.231455211148659, -0.135657369441085, 9, -0.0487697671967913,
-                                        -0.0240384633788782, 10))
+    table <- results[["results"]][["REEstimatesSummary"]][["collection"]][["REEstimatesSummary_REEstimates1"]]
+    jaspTools::expect_snapshot_table(table, "variable0-random-effect-estimates")
   })
 
   test_that("Variable0: Correlation Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "Intercept", 0.533641870616633, 1, "Variable1 (1)"))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE1"]]
+    jaspTools::expect_snapshot_table(table, "variable0-correlation-estimates")
   })
 
   test_that("Residual Variance Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.769891689595146, 0.592733213707669))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES1"]]
+    jaspTools::expect_snapshot_table(table, "residual-variance-estimates")
   })
 
   test_that("Variable0: Variance Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.284187792131844, 0.0807627011967724, "Intercept", 0.108185898440959,
-                                        0.0117041886214776, "Variable1 (1)"))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]]
+    jaspTools::expect_snapshot_table(table, "variable0-variance-estimates")
   })
 
-  test_that("contrasts table results match", {
-    table <- results[["results"]][["contrastsMeans"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", "<unicode>", -0.233944296322751, -0.696303715348727,
-                                        0.642686601522133, 0.235901997522918, -0.991701209736571, 0.228415122703225,
-                                        "Contrast 2", "<unicode>", -0.0316849712889628, -0.4865200168714,
-                                        0.891397489278759, 0.232062960937098, -0.136536098483856, 0.423150074293474
-                                   ))
+  test_that("Satterthwaite marginal means contrasts results match", {
+    table <- results[["results"]][["contrastsMeans"]]
+    jaspTools::expect_snapshot_table(table, "satterthwaite-marginal-means-contrasts")
   })
 
-  test_that("contrasts table results match", {
-    table <- results[["results"]][["contrastsTrends"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", "<unicode>", 0.169850846547693, -0.620941632576639,
-                                        0.673775481501695, 0.403472964484043, 0.420972063803325, 0.960643325672026,
-                                        "Contrast 2", "<unicode>", -1.65893882607238, -2.22903094692442,
-                                        2.34889273398185e-08, 0.290868671745428, -5.70339464926737,
-                                        -1.08884670522034))
+  test_that("Satterthwaite trends contrasts results match", {
+    table <- results[["results"]][["contrastsTrends"]]
+    jaspTools::expect_snapshot_table(table, "satterthwaite-trends-contrasts")
   })
 
   test_that("Sample sizes table results match", {
-    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_fitSizes"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(10, 300))
+    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_fitSizes"]]
+    jaspTools::expect_snapshot_table(table, "sample-sizes")
   })
 
   test_that("Fit statistics table results match", {
-    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_modelSummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(769.200410528667, 828.460930123167, 737.200410528667, 16, -368.600205264334
-                                   ))
+    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_modelSummary"]]
+    jaspTools::expect_snapshot_table(table, "fit-statistics")
   })
 
   test_that("Plot matches", {
@@ -492,16 +390,8 @@ context("Linear Mixed Models")
   })
 
   test_that("Estimated Trends table results match", {
-    table <- results[["results"]][["trendsSummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, 1, -2.03987627521154, 1, 0.281019600376027, -1.48908797952469,
-                                        -0.938299683837836, 1, 2, -2.22903094692442, 2, 0.290868671745428,
-                                        -1.65893882607238, -1.08884670522034, 1, 3, -2.43415334868443,
-                                        3, 0.287200335862819, -1.8712510340455, -1.30834871940657, 2,
-                                        1, -2.19158075804869, 4, 0.282147169524912, -1.63858246743994,
-                                        -1.0855841768312, 2, 2, -2.60826616216846, 5, 0.293011361611596,
-                                        -2.03397444634869, -1.45968273052893, 2, 3, -2.52972123409858,
-                                        6, 0.27819875045024, -1.98446170267207, -1.43920217124555))
+    table <- results[["results"]][["trendsSummary"]]
+    jaspTools::expect_snapshot_table(table, "estimated-trends")
   })
 }
 
@@ -611,175 +501,100 @@ context("Linear Mixed Models")
 
   test_that("ANOVA Summary table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["ANOVAsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("1, 21.86", "contGamma", 0.582171780033264, 0.31193525663984,
-                                        1, "1, 31.03", "contBinom", 0.986544852893351, 0.000289026282986652,
-                                        1, "1, 25.80", "facExperim", 0.780943389083148, 0.0789670785510523,
-                                        1, "1, 35.71", "facGender", 0.261512376217912, 1.30161608876553,
-                                        1.04880771259372, "1, 66.46", "contGamma<unicode><unicode><unicode>contBinom",
-                                        0.825255324361962, 0.0491348548955305, 1, "1, 57.44", "contGamma<unicode><unicode><unicode>facExperim",
-                                        0.891374917956014, 0.0188160284374158, 1, "1, 64.26", "contBinom<unicode><unicode><unicode>facExperim",
-                                        0.290416618051626, 1.13633532506296, 1.02449876437337, "1, 77.18",
-                                        "contGamma<unicode><unicode><unicode>facGender", 0.6966527576059,
-                                        0.153116712189459, 1, "1, 74.52", "contBinom<unicode><unicode><unicode>facGender",
-                                        0.582020400478242, 0.305643708294029, 1, "1, 71.27", "facExperim<unicode><unicode><unicode>facGender",
-                                        0.0556124822673931, 3.78646994504997, 2.28946202966146, "1, 62.62",
-                                        "contGamma<unicode><unicode><unicode>contBinom<unicode><unicode><unicode>facExperim",
-                                        0.298379587407784, 1.09962159693895, 1.01946063212796, "1, 75.18",
-                                        "contGamma<unicode><unicode><unicode>contBinom<unicode><unicode><unicode>facGender",
-                                        0.537963831281211, 0.382827864192125, 1, "1, 59.02", "contGamma<unicode><unicode><unicode>facExperim<unicode><unicode><unicode>facGender",
-                                        0.0935207779706305, 2.90579897728263, 1.66007444141911, "1, 75.97",
-                                        "contBinom<unicode><unicode><unicode>facExperim<unicode><unicode><unicode>facGender",
-                                        0.265822237899568, 1.25662381324755, 1.0445328502512, "1, 73.23",
-                                        "contGamma<unicode><unicode><unicode>contBinom<unicode><unicode><unicode>facExperim<unicode><unicode><unicode>facGender",
-                                        0.148931563758695, 2.1277223523188, 1.29715123043457))
+    snapshotTableNode <- results[["results"]][["ANOVAsummary"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "anova-summary-2")
   })
 
   test_that("Estimated Marginal Means table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["EMMsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0, -2.8707548076634, 53.3504900361426, 0.161271944866672, -0.779737764116134,
-                                        1, 0.0795438647442738, 0.469228917393325, -1.78746028653276,
-                                        1.10228165384948, 1.82696425671216, 0, 2.03296079621, 3.39473091587362,
-                                        -0.0686383229161619, -0.512102405691351, 2, 0.00362793390019775,
-                                        0.1486633693947, -7.18830958337109, 0.374825759859028, 18.0459609063436,
-                                        0, 6.9366764000834, 54.8820487013315, -0.298548590698996, -1.22276669028592,
-                                        3, 0.00674469955513991, 0.461154092411721, -2.81586699991734,
-                                        0.625669508887925, 10.9108834699388, 1, -2.8707548076634, 74.2044879593499,
-                                        0.327057898927487, -1.5548369614597, 4, 0.478404386707991, 0.944511893818821,
-                                        -0.712476047656419, 2.20895275931467, 1, 1, 2.03296079621, 17.6156942283673,
-                                        -0.170011464578027, -0.553648259283189, 5, 5.37621916510818e-06,
-                                        0.182318490451247, -6.41740429992698, 0.213625330127135, 5639.51241879488,
-                                        1, 6.9366764000834, 75.0721491326038, -0.66708082808354, -2.59441773596485,
-                                        6, 0.0889921442497099, 0.967504233989541, -1.72307341871701,
-                                        1.26025607979777, 1.70875887872865))
+    snapshotTableNode <- results[["results"]][["EMMsummary"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "estimated-marginal-means-2")
   })
 
   test_that("Fixed Effects Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["FEsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(43.2849442842532, 0.0313691115175071, 0.898865457969666, 0.245372448003178,
-                                        0.127842843696537, "Intercept", 1, 78.4907272023169, -0.0741253867489902,
-                                        0.490881369736284, 0.10709332635926, -0.692156918352934, "contGamma",
-                                        1, 75.87810154047, -0.00469224921382239, 0.984243679008777,
-                                        0.236813614810774, -0.0198141024010453, "contBinom (1)", 1,
-                                        26.2326488187137, 0.0854089489158654, 0.745225230227994, 0.260085409592967,
-                                        0.328388082397741, "facExperim (1)", 1, 45.8623051860287, -0.294953022822834,
-                                        0.22321343589118, 0.238877203490829, -1.23474747071944, "facGender (1)",
-                                        1.09901084201583, 76.9120956383881, 0.027240476131166, 0.794734508926211,
-                                        0.104340717206231, 0.261072348940489, "contGamma<unicode><unicode><unicode>contBinom (1)",
-                                        1, 78.8128225592629, -0.0182562341165608, 0.864044324764509,
-                                        0.106271715562111, -0.171788269531519, "contGamma<unicode><unicode><unicode>facExperim (1)",
-                                        1, 78.8325354937522, 0.296461701351092, 0.216962882353814, 0.238196583613831,
-                                        1.24460937622733, "contBinom (1)<unicode><unicode><unicode>facExperim (1)",
-                                        1.10965629876451, 79.0828813063371, 0.0451249451935157, 0.668932091293796,
-                                        0.105133076344882, 0.429217395346506, "contGamma<unicode><unicode><unicode>facGender (1)",
-                                        1, 78.0608401268388, -0.141898757677572, 0.547547982772011,
-                                        0.234904067573921, -0.604071096525045, "contBinom (1)<unicode><unicode><unicode>facGender (1)",
-                                        1, 78.5587013790743, -0.528818555157972, 0.0276131223196169,
-                                        0.235605435168916, -2.2445091505586, "facExperim (1)<unicode><unicode><unicode>facGender (1)",
-                                        3.71159326898742, 79.9801584513936, -0.131006304676436, 0.217497042610497,
-                                        0.10539469618696, -1.24300661623469, "contGamma<unicode><unicode><unicode>contBinom (1)<unicode><unicode><unicode>facExperim (1)",
-                                        1.10871523403592, 79.5774663338517, 0.0715293555067943, 0.496242054787227,
-                                        0.104643232612373, 0.683554528287159, "contGamma<unicode><unicode><unicode>contBinom (1)<unicode><unicode><unicode>facGender (1)",
-                                        1, 77.716707582409, 0.217885861493866, 0.0401754692380616, 0.104406332072754,
-                                        2.08690274974928, "contGamma<unicode><unicode><unicode>facExperim (1)<unicode><unicode><unicode>facGender (1)",
-                                        2.84859893388209, 76.9755838296766, 0.282631968530419, 0.232390689819394,
-                                        0.234800875267003, 1.20370917786838, "contBinom (1)<unicode><unicode><unicode>facExperim (1)<unicode><unicode><unicode>facGender (1)",
-                                        1.08475509964487, 77.3207322095584, -0.172274430063051, 0.102107363596884,
-                                        0.104133197369099, -1.65436608512485, "contGamma<unicode><unicode><unicode>contBinom (1)<unicode><unicode><unicode>facExperim (1)<unicode><unicode><unicode>facGender (1)",
-                                        1.57900723484226))
+    snapshotTableNode <- results[["results"]][["FEsummary"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fixed-effects-estimates-2")
   })
 
   test_that("facFive.2: Correlation Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE3"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "contBinom (0)", 0.999999935295903, 1, "contBinom (1)"))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE3"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-2-correlation-estimates")
   })
 
   test_that("facFive.3: Correlation Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE4"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "facExperim (control)", -1, 1, "facExperim (experimental)"
-                                   ))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE4"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-3-correlation-estimates")
   })
 
   test_that("facFive.4: Correlation Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE5"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "facGender (f)", "NaN", 1, "facGender (m)"))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE5"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-4-correlation-estimates")
   })
 
   test_that("Residual Variance Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES5"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1.00184306726037, 1.00368953141768))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES5"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "residual-variance-estimates-2")
   })
 
   test_that("facFive: Variance Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1.72503677196725e-05, 2.97575186463919e-10, "Intercept"))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-variance-estimates")
   })
 
   test_that("facFive.1: Variance Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE2"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0, 0, "contGamma"))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE2"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-1-variance-estimates")
   })
 
   test_that("facFive.2: Variance Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE3"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.106389657188666, 0.0113187591567219, "contBinom (0)", 0.0434587898672653,
-                                        0.00188866641672712, "contBinom (1)"))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE3"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-2-variance-estimates")
   })
 
   test_that("facFive.3: Variance Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE4"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.219098314523001, 0.0480040714268197, "facExperim (control)",
-                                        0.239259357573019, 0.0572450401862539, "facExperim (experimental)"
-                                   ))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE4"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-3-variance-estimates")
   })
 
   test_that("facFive.4: Variance Estimates table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE5"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0, 0, "facGender (f)", 0.153830749254555, 0.0236638994162176,
-                                        "facGender (m)"))
+    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE5"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-4-variance-estimates")
   })
 
-  test_that("contrasts table results match", {
+  test_that("Kenward-Roger marginal means contrasts results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["contrastsMeans"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", 76.5733854462045, -0.229910267782834, -1.1077648758173,
-                                        0.60348464880067, 0.440815879402399, -0.521556229087112, 0.647944340251632,
-                                        1, "Contrast 2", 78.340097037507, -0.625606489626483, -2.73832700490179,
-                                        0.557237089331172, 1.06128944612703, -0.589477726278642, 1.48711402564883,
-                                        1))
+    snapshotTableNode <- results[["results"]][["contrastsMeans"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "kenward-roger-marginal-means-contrasts")
   })
 
-  test_that("contrasts table results match", {
+  test_that("Kenward-Roger trends contrasts results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["contrastsTrends"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", 60.6540434762595, -0.526021613374765, -1.12956167789185,
-                                        0.0864023758112375, 0.301792021302328, -1.74299377135557, 0.0775184511423223,
-                                        1.73874998565184))
+    snapshotTableNode <- results[["results"]][["contrastsTrends"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "kenward-roger-trends-contrasts")
   })
 
   test_that("Plot matches", {
@@ -791,18 +606,9 @@ context("Linear Mixed Models")
 
   test_that("Estimated Trends table results match", {
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    table <- results[["results"]][["trendsSummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(56.753199647102, "control", "f", -0.229658082540996, 1, 1.20140202429229e-45,
-                                        0.199878375509929, 0.170629185821831, -44.173717099975, 0.570916454184659,
-                                        2.96045667292707e+42, 65.5032342521118, "experimental", "f",
-                                        -0.965739613506464, 2, 3.24191668609387e-35, 0.369136701491045,
-                                        -0.22863006893278, -25.0005757532529, 0.508479475640903, 1.42891002183272e+32,
-                                        16.5955003203805, "control", "m", -0.868479457489792, 3, 1.12594782120149e-17,
-                                        0.242738981733067, -0.355392427552934, -38.5409560539426, 0.157694602383924,
-                                        837222256255927, 25.2176592425265, "experimental", "m", -0.206784699294447,
-                                        4, 4.43549662560343e-28, 0.157228483621893, 0.116891763667921,
-                                        -56.4980850269751, 0.440568226630289, 1.3168663306668e+25))
+    snapshotTableNode <- results[["results"]][["trendsSummary"]]
+    table <- snapshotTableNode[["data"]]
+    jaspTools::expect_snapshot_table(snapshotTableNode, "estimated-trends-2")
   })
 }
 ### type II, LRT + intercept
@@ -864,34 +670,23 @@ context("Linear Mixed Models")
 
 
   test_that("ANOVA Summary table results match", {
-    table <- results[["results"]][["ANOVAsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "facGender", 0.0892620294750889, 2.88763209614939))
+    table <- results[["results"]][["ANOVAsummary"]]
+    jaspTools::expect_snapshot_table(table, "anova-summary-3")
   })
 
   test_that("Estimated Marginal Means table results match", {
-    table <- results[["results"]][["EMMsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(-0.421706173425421, "f", -0.704496259899192, 0.144283307603805,
-                                        -0.13891608695165, 0.0410342976475168, "m", -0.296581004637054,
-                                        0.172255870489273, 0.378649599932087))
+    table <- results[["results"]][["EMMsummary"]]
+    jaspTools::expect_snapshot_table(table, "estimated-marginal-means-3")
   })
 
   test_that("Estimated Means and Confidence Intervals table results match", {
-    table <- results[["results"]][["EstimatesTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("f", -2.19323331697357, -0.421706173425421, 1.34982097012272,
-                                        "m", -0.812059108259057, 0.0410342976475168, 0.894127703554091
-                                   ))
+    table <- results[["results"]][["EstimatesTable"]]
+    jaspTools::expect_snapshot_table(table, "estimated-means-and-confidence-intervals-2")
   })
 
   test_that("Fixed Effects Estimates table results match", {
-    table <- results[["results"]][["FEsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(10.7325465569702, -0.190335937888952, 0.110892631343371, 0.10955506682194,
-                                        -1.73735403948323, "Intercept", 7.33390917066214, -0.231370235536469,
-                                        0.0824400392092811, 0.115076349521506, -2.01058024953449, "facGender (1)"
-                                   ))
+    table <- results[["results"]][["FEsummary"]]
+    jaspTools::expect_snapshot_table(table, "fixed-effects-estimates-3")
   })
 
   test_that("Plot matches", {
@@ -957,46 +752,33 @@ context("Linear Mixed Models")
 
 
   test_that("ANOVA Summary table results match", {
-    table <- results[["results"]][["ANOVAsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "facGender", 0.0585272236145518, 0.111111111111111, 3.57863502661178
-                                   ))
+    table <- results[["results"]][["ANOVAsummary"]]
+    jaspTools::expect_snapshot_table(table, "anova-summary-4")
   })
 
   test_that("Estimated Marginal Means table results match", {
-    table <- results[["results"]][["EMMsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(-0.421706207520219, "f", -0.704496301095866, 0.144283311227277,
-                                        -0.138916113944573, 0.0410341526398586, "m", -0.296585024170459,
-                                        0.172257847324448, 0.378653329450176))
+    table <- results[["results"]][["EMMsummary"]]
+    jaspTools::expect_snapshot_table(table, "estimated-marginal-means-4")
   })
 
   test_that("Fixed Effects Estimates table results match", {
-    table <- results[["results"]][["FEsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(10.7321152909456, -0.19033602744018, 0.110894939742407, 0.109555523338383,
-                                        -1.73734761735647, "Intercept", 7.33364788694894, -0.231370180080039,
-                                        0.0824437479104128, 0.115077396728607, -2.01056147129998, "facGender (1)"
-                                   ))
+    table <- results[["results"]][["FEsummary"]]
+    jaspTools::expect_snapshot_table(table, "fixed-effects-estimates-4")
   })
 
   test_that("facFive: Correlation Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "Intercept", -1, 1, "facGender (1)"))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE1"]]
+    jaspTools::expect_snapshot_table(table, "fac-five-correlation-estimates")
   })
 
   test_that("Residual Variance Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1.01581460714797, 1.03187931609519))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES1"]]
+    jaspTools::expect_snapshot_table(table, "residual-variance-estimates-3")
   })
 
   test_that("facFive: Variance Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.0906377552259416, 0.00821520267239771, "Intercept", 0.120437360968589,
-                                        0.0145051579170782, "facGender (1)"))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]]
+    jaspTools::expect_snapshot_table(table, "fac-five-variance-estimates-2")
   })
 
   test_that("Plot matches", {
@@ -1064,25 +846,18 @@ context("Linear Mixed Models")
   results <- jaspTools::runAnalysis("MixedModelsLMM", "debug.csv", options)
 
   test_that("ANOVA Summary table results match", {
-    table <- results[["results"]][["ANOVAsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("1, 64.20", "facGender", 0.252866174258413, 1.33121654854058,
-                                        "1, 65.18", "debMiss30", 0.199639389176648, 1.6789088002452,
-                                        "1, 62.40", "facGender<unicode><unicode><unicode>debMiss30",
-                                        0.304695104142543, 1.07108241646932))
+    table <- results[["results"]][["ANOVAsummary"]]
+    jaspTools::expect_snapshot_table(table, "anova-summary-5")
   })
 
   test_that("Sample sizes table results match", {
-    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_fitSizes"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(5, 70))
+    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_fitSizes"]]
+    jaspTools::expect_snapshot_table(table, "sample-sizes-2")
   })
 
   test_that("Fit statistics table results match", {
-    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_modelSummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(245.086327825346, 258.577299277642, 233.086327825346, 6, -116.543163912673
-                                   ))
+    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_modelSummary"]]
+    jaspTools::expect_snapshot_table(table, "fit-statistics-2")
   })
 
   test_that("Plot matches", {
