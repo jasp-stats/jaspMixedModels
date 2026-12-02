@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "v1": 1,
+      "v2": null,
+      "variable": "contBinom (0)"
+    },
+    {
+      "v1": 0.9999999352959035,
+      "v2": 1,
+      "variable": "contBinom (1)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with sum contrast coding. Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+    }
+  ],
+  "name": "REsummary_CE3",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "v1",
+        "title": "contBinom (0)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "v2",
+        "title": "contBinom (1)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "facFive.2: Correlation Estimates"
+}

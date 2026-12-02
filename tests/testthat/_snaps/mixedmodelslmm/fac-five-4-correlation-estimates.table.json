@@ -1,0 +1,49 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "v1": 1,
+      "v2": null,
+      "variable": "facGender (f)"
+    },
+    {
+      "v1": "NaN",
+      "v2": 1,
+      "variable": "facGender (m)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with sum contrast coding. Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+    }
+  ],
+  "name": "REsummary_CE5",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "v1",
+        "title": "facGender (f)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "v2",
+        "title": "facGender (m)",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "facFive.4: Correlation Estimates"
+}

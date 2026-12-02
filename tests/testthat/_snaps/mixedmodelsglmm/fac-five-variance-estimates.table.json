@@ -1,0 +1,44 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "std": 0,
+      "var": 0,
+      "variable": "Intercept"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with sum contrast coding. Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+    }
+  ],
+  "name": "REsummary_VE1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "std",
+        "title": "Std. Deviation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "var",
+        "title": "Variance",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "facFive: Variance Estimates"
+}
