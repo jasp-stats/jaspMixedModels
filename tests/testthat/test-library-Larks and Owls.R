@@ -1,12 +1,12 @@
 context("Library: Larks and Owls")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in inst/examples/.
 
 test_that("MixedModelsGLMM results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Larks and Owls.jasp")
+  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Larks and Owls.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspMixedModels::MixedModelsGLMM(
           data = NULL,
