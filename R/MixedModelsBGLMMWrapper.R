@@ -37,8 +37,8 @@
 #' @param dependentAggregation, Number of trials, only applicable if the Binomial (aggregated) family is selected.
 #' @param estimateType, Specifies the content of the default output table.
 #' \itemize{
-#'   \item \code{"marginalMeans"}: A table for each fixed effects term will be created in the default output and it will show the estimated marginal mean for each of the levels of the terms (or one standard deviation distance for continuous terms).
 #'   \item \code{"deviation"}: A table for each fixed effects term will be created in the default output and it will show the differences from the grand mean for each of the levels of the terms (or one standard deviation distance for continuous terms). This option is selected by default.
+#'   \item \code{"marginalMeans"}: A table for each fixed effects term will be created in the default output and it will show the estimated marginal mean for each of the levels of the terms (or one standard deviation distance for continuous terms).
 #' }
 #' @param family, Distribution function whose likelihood will be used for the dependent variable. Several options are available.
 #' @param fixedEffectEstimate, Shows the estimated fixed effect coefficients.
@@ -50,13 +50,13 @@
 #' @param link, Link function that will be used to model the mean parameter of the selected distribution function.
 #' \itemize{
 #'   \item \code{"logit"}
-#'   \item \code{"cloglog"}
-#'   \item \code{"sqrt"}
-#'   \item \code{"identity"}
-#'   \item \code{"inverse"}
-#'   \item \code{"log"}
 #'   \item \code{"probit"}
 #'   \item \code{"cauchit"}
+#'   \item \code{"cloglog"}
+#'   \item \code{"identity"}
+#'   \item \code{"log"}
+#'   \item \code{"sqrt"}
+#'   \item \code{"inverse"}
 #' }
 #' @param marginalMeansCiLevel, Width of the confidence interval. Set at 95% by default, which can be changed by the user.
 #' @param marginalMeansContrast, Creates a table for specifying contrasts based on the estimated marginal means. The first column contains row indices corresponding to the estimated marginal means output table. Columns with variable names show the levels of each variable for the respective marginal mean. Columns labeled ‘Contrast x’ are used to define contrasts. To specify a contrast between two marginal means, enter -1 and 1 in the corresponding rows. Interactions can be tested by defining differences in marginal means of one variable across levels of another.
@@ -120,9 +120,11 @@
 #' @param trendsVariables, Variables over which the conditional slopes will be computed.
 #' @param varianceCorrelationEstimate, Shows the estimated residual variances and variances/correlations of random effects coefficients.
 #'    Defaults to \code{FALSE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 MixedModelsBGLMM <- function(
           data = NULL,
-          version = "0.96.1",
+          version = "1",
           formula = NULL,
           ciLevel = 0.95,
           contrasts = list(),
@@ -184,14 +186,15 @@ MixedModelsBGLMM <- function(
           trendsSd = 1,
           trendsTrendVariable = list(optionKey = "variable", types = list(), value = list()),
           trendsVariables = list(optionKey = "variable", types = list(), value = list()),
-          varianceCorrelationEstimate = FALSE) {
+          varianceCorrelationEstimate = FALSE,
+          ...) {
 
-   defaultArgCalls <- formals(jaspMixedModels::MixedModelsBGLMM)
-   defaultArgs <- lapply(defaultArgCalls, eval)
-   options <- as.list(match.call())[-1L]
-   options <- lapply(options, eval)
-   defaults <- setdiff(names(defaultArgs), names(options))
-   options[defaults] <- defaultArgs[defaults]
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to MixedModelsBGLMM must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("MixedModelsBGLMM has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 
@@ -210,5 +213,7 @@ MixedModelsBGLMM <- function(
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 
+   # Options not given in the call get their default from the form, which can depend on the other options.
+   options <- options[names(options) %in% names(match.call())[-1L]]
    return(jaspBase::runWrappedAnalysis("jaspMixedModels", "MixedModelsBGLMM", "MixedModelsBGLMM.qml", options, version, TRUE))
 }

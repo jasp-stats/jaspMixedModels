@@ -6,7 +6,7 @@
 \usage{
 MixedModelsBLMM(
   data = NULL,
-  version = "0.96.1",
+  version = "1",
   formula = NULL,
   ciLevel = 0.95,
   contrasts = list(),
@@ -65,7 +65,8 @@ MixedModelsBLMM(
   trendsSd = 1,
   trendsTrendVariable = list(optionKey = "variable", types = list(), value = list()),
   trendsVariables = list(optionKey = "variable", types = list(), value = list()),
-  varianceCorrelationEstimate = FALSE
+  varianceCorrelationEstimate = FALSE,
+  ...
 )
 }
 \arguments{
@@ -188,6 +189,9 @@ Defaults to \code{FALSE}.}
 
 \item{varianceCorrelationEstimate, }{Shows the estimated residual variances and variances/correlations of random effects coefficients.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Bayesian Linear Mixed Models allow you to model a linear relationship between one or more explanatory variable(s) and a continuous dependent variable in cases where the observations are not independent, but clustered within one or several random effects grouping factors (e.g., repeated measures across participants or items, children within schools). An introduction to this model class and the concepts introduced below is provided in Singmann and Kellen (2019).

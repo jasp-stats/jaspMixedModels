@@ -49,14 +49,14 @@
 #'    Defaults to \code{FALSE}.
 #' @param link, Link function that will be used to model the mean parameter of the selected distribution function.
 #' \itemize{
-#'   \item \code{"log"}
-#'   \item \code{"identity"}
-#'   \item \code{"probit"}
 #'   \item \code{"logit"}
+#'   \item \code{"probit"}
 #'   \item \code{"cauchit"}
+#'   \item \code{"cloglog"}
+#'   \item \code{"identity"}
+#'   \item \code{"log"}
 #'   \item \code{"sqrt"}
 #'   \item \code{"inverse"}
-#'   \item \code{"cloglog"}
 #' }
 #' @param marginalMeansCiLevel, Width of the confidence interval. Set at 95% by default, which can be changed by the user.
 #' @param marginalMeansComparison, Value to which the estimated marginal means will be compared.
@@ -130,16 +130,18 @@
 #' @param trendsVariables, Variables over which the conditional slopes will be computed.
 #' @param type, There are different types of sum of squares. The choice of the type is important when there are multiple factors and when the data are unbalanced. In an unbalanced design, the different levels of the independent variable do not have an equal number of observations (e.g., one group contains more observations than another group). In such cases, the sum of squares type can influence the results.
 #' \itemize{
-#'   \item \code{"3"}: Partial sum of squares. It is the reduction of error when each factor is added to a model that includes all the other factors, including interactions with this factor. This type is often selected, because it takes interactions into account (Langsrud, 2003). This type is selected by default and recommended for designs in which the imbalance is not a consequence of imbalance in the population, but due to random variation.
 #'   \item \code{"2"}: Hierarchical/partially sequential sum of squares. It is the reduction of error when each factor is added to a model that includes all the other factors, except those in which the added factor is involved, such as interactions containing it. Langsrud (2003) advises to apply this type for an ANOVA with unbalanced data.
+#'   \item \code{"3"}: Partial sum of squares. It is the reduction of error when each factor is added to a model that includes all the other factors, including interactions with this factor. This type is often selected, because it takes interactions into account (Langsrud, 2003). This type is selected by default and recommended for designs in which the imbalance is not a consequence of imbalance in the population, but due to random variation.
 #' }
 #' @param varianceCorrelationEstimate, Shows the estimated residual variances and variances/correlations of random effects coefficients.
 #'    Defaults to \code{FALSE}.
 #' @param vovkSellke, Shows the maximum ratio of the likelihood of the obtained p-value under H1 vs the likelihood of the obtained p value under H0. For example, if the two-sided p-value equals .05, the Vovk-Sellke MPR equals 2.46, indicating that this p-value is at most 2.46 times more likely to occur under H1 than under H0.
 #'    Defaults to \code{FALSE}.
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 MixedModelsGLMM <- function(
           data = NULL,
-          version = "0.96.1",
+          version = "1",
           formula = NULL,
           bootstrapSamples = 500,
           contrasts = list(),
@@ -203,14 +205,15 @@ MixedModelsGLMM <- function(
           trendsVariables = list(optionKey = "variable", types = list(), value = list()),
           type = "3",
           varianceCorrelationEstimate = FALSE,
-          vovkSellke = FALSE) {
+          vovkSellke = FALSE,
+          ...) {
 
-   defaultArgCalls <- formals(jaspMixedModels::MixedModelsGLMM)
-   defaultArgs <- lapply(defaultArgCalls, eval)
-   options <- as.list(match.call())[-1L]
-   options <- lapply(options, eval)
-   defaults <- setdiff(names(defaultArgs), names(options))
-   options[defaults] <- defaultArgs[defaults]
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to MixedModelsGLMM must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("MixedModelsGLMM has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 
@@ -229,5 +232,7 @@ MixedModelsGLMM <- function(
    for (name in optionsWithFormula) {
       if ((name %in% optionsWithFormula) && inherits(options[[name]], "formula")) options[[name]] = jaspBase::jaspFormula(options[[name]], data)   }
 
+   # Options not given in the call get their default from the form, which can depend on the other options.
+   options <- options[names(options) %in% names(match.call())[-1L]]
    return(jaspBase::runWrappedAnalysis("jaspMixedModels", "MixedModelsGLMM", "MixedModelsGLMM.qml", options, version, TRUE))
 }

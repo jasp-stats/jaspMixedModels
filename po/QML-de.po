@@ -1582,7 +1582,6 @@ msgstr ""
 "Schulen). Eine Einführung in diese Modellklasse und die unten vorgestellten "
 "Konzepte finden Sie in Singmann und Kellen (2019)."
 
-#, fuzzy
 msgctxt "MixedModelsBLMM|"
 msgid "Assumptions"
 msgstr "Annahmen"
@@ -1771,7 +1770,6 @@ msgstr ""
 "Kontinuierliche Variablen mit festen Effekten, die zur Schätzung der "
 "bedingten Steigungen verwendet werden können."
 
-#, fuzzy
 msgctxt "MixedModelsBLMM|"
 msgid "Variables for which the estimated conditional slopes will be computed."
 msgstr ""
@@ -1838,12 +1836,10 @@ msgstr ""
 "Ihnen, Antwortvariablen zu modellieren, die nicht kontinuierlich sind, indem "
 "Sie verschiedene Likelihood- und Linkfunktionen verwenden."
 
-#, fuzzy
 msgctxt "MixedModelsGLMM|"
 msgid "Assumptions"
 msgstr "Annahmen"
 
-#, fuzzy
 msgctxt "MixedModelsGLMM|"
 msgid ""
 "Linearity and additivity: The response variable is related to all predictors "
@@ -2016,7 +2012,6 @@ msgstr ""
 "oder der untransformierten linearen Skala berechnet werden sollen. "
 "Standardmäßig ist die Antwortskala ausgewählt."
 
-#, fuzzy
 msgctxt "MixedModelsGLMM|"
 msgid ""
 "Creates a table for specifying contrasts based on the estimated marginal "
@@ -2104,12 +2099,10 @@ msgstr ""
 "Korrekturen von Bonferroni und Holm. Empfohlen für eine kleine Anzahl von "
 "Tests."
 
-#, fuzzy
 msgctxt "MixedModelsGLMM|"
 msgid "Continuous variables"
 msgstr "Kontinuierliche Variablen"
 
-#, fuzzy
 msgctxt "MixedModelsGLMM|"
 msgid ""
 "Continuous fixed effects variables that can be used for estimating the "
@@ -2187,7 +2180,6 @@ msgstr ""
 "Schulen). Eine Einführung in diese Modellklasse und die unten vorgestellten "
 "Konzepte finden Sie in Singmann und Kellen (2019)."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid "Assumptions"
 msgstr "Annahmen"
@@ -2196,7 +2188,6 @@ msgctxt "MixedModelsLMM|"
 msgid "Continuous response variable."
 msgstr "Kontinuierliche Antwortvariable."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Linearity and additivity: The response variable is linearly related to all "
@@ -2206,7 +2197,6 @@ msgstr ""
 "Zusammenhang mit allen Prädiktoren, und die Effekte der Prädiktoren sind "
 "additiv."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Independence of errors: The errors are uncorrelated with each other after "
@@ -2217,7 +2207,6 @@ msgstr ""
 "nachdem das Modell (d. h. die Struktur der festen und zufälligen Effekte) "
 "berücksichtigt wurde."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Homoscedasticity: The error variance of each predictor is constant across "
@@ -2226,7 +2215,6 @@ msgstr ""
 "Homoskedastizität: Die Fehlervarianz jedes Prädiktors ist über alle Werte "
 "dieses Prädiktors hinweg konstant."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Normality of errors: The errors are normally distributed with mean zero."
@@ -2234,7 +2222,6 @@ msgstr ""
 "Normalverteilung der Fehler: Die Fehler sind normalverteilt mit dem "
 "Mittelwert Null."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "The analysis uses sum contrast encoding for categorical (nominal and "
@@ -2258,17 +2245,14 @@ msgstr ""
 "Analyse zu ändern, verwenden Sie das Dropdown-Menü Faktorkontrast im "
 "Abschnitt Optionen."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid "The analysis uses a long data format."
 msgstr "Die Analyse verwendet ein Long-Datenformat."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid "Dependent (response) variable."
 msgstr "Abhängige (Antwort-) Variable."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Variables used as the fixed effects predictors (the model terms can be "
@@ -2279,7 +2263,6 @@ msgstr ""
 "Modellterme können im Modell-Abschnitt angegeben werden). Dies sind "
 "üblicherweise die Variablen des primären wissenschaftlichen Interesses."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Categorical variable(s) specifying clusters of observations (i.e., several "
@@ -2294,21 +2277,20 @@ msgid ""
 "automatically determined 'maximal random effects structure justified by the "
 "design' (Barr, Levy, Scheepers, & Tily, 2013)."
 msgstr ""
-"Kategoriale Variable(n), die Cluster von Beobachtungen spezifizieren (d. h. "
+"Kategoriale Variable(n), die Cluster von Beobachtungen spezifizieren (d. h. "
 "mehrere Beobachtungen pro Stufe eines Gruppierungsfaktors mit zufälligen "
 "Effekten). Dabei handelt es sich in der Regel um Variablen wie Teilnehmer "
 "oder Items, über die man verallgemeinern möchte. Faktoren mit sehr wenigen "
-"Stufen (d. h. weniger als fünf oder sechs Stufen) sollten nicht als "
+"Stufen (d. h. weniger als fünf oder sechs Stufen) sollten nicht als "
 "Gruppierungsfaktoren für Zufallseffekte verwendet werden, da die Anzahl der "
 "Stufen die Aussagekraft der Tests für feste Effekte bestimmt (Westfall, "
-"Kenny & Judd, 2014). Die Struktur der Zufallseffekte (d. h. zufällige "
+"Kenny & Judd, 2014). Die Struktur der Zufallseffekte (d. h. zufällige "
 "Schnittpunkte, zufällige Steigungen und Korrelationen zwischen den "
 "Parametern der Zufallseffekte) kann unter „Modell – Zufallseffekte“ "
 "festgelegt werden. Die Standardstruktur der Zufallseffekte ist die "
 "automatisch ermittelte „maximale durch das Design gerechtfertigte Struktur "
 "der Zufallseffekte“ (Barr, Levy, Scheepers & Tily, 2013)."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Fixed effects variables that can be used for computing estimated marginal "
@@ -2322,7 +2304,6 @@ msgid "Variables for which the estimated marginal means will be computed."
 msgstr ""
 "Variablen, für die die geschätzten marginalen Mittelwerte berechnet werden."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Width of the confidence interval. Set at 95% by default, which can be "
@@ -2359,12 +2340,10 @@ msgstr ""
 "Datensätzen. Dies kann deaktiviert werden, indem dieses Kontrollkästchen "
 "aktiviert wird."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid "Value to which the estimated marginal means will be compared."
 msgstr "Wert, mit dem die geschätzten Randmittel verglichen werden."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Creates a table for specifying contrasts based on the estimated marginal "
@@ -2452,12 +2431,10 @@ msgstr ""
 "Korrekturen von Bonferroni und Holm. Empfohlen für eine kleine Anzahl von "
 "Tests."
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid "Continuous variables"
 msgstr "Kontinuierliche Variablen"
 
-#, fuzzy
 msgctxt "MixedModelsLMM|"
 msgid ""
 "Continuous fixed effects variables that can be used for estimating the "
@@ -2524,3 +2501,20 @@ msgstr ""
 "Um die Korrektur für multiple Vergleiche durchzuführen und Fehler vom Typ I "
 "zu vermeiden, stehen verschiedene Methoden zur Korrektur des p-Werts zur "
 "Verfügung:"
+
+msgctxt "DataLibrary|"
+msgid "Larks and Owls"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"Mind wandering in sustained attention task at different times of the day and "
+"chronotype classification obtained via morningness-eveningness questionnaire."
+"<br><br> The example JASP file demonstrates the use of a Generalized Linear "
+"Mixed Models.<br><br> <i>Data from Opstal, Aslanov, and Schnelzer (2021).</i>"
+msgstr ""
+"Geistiges Umherschweifen bei der Aufgabe Anhaltende Aufmerksamkeit zu "
+"verschiedenen Tageszeiten und Klassifizierung des Chronotyps anhand des "
+"Fragebogens Morgens und Abends.<br><br> Die JASP-Beispieldatei demonstriert "
+"die Verwendung eines verallgemeinerten linearen gemischten Modells.<br><br> "
+"<i>Daten von Opstal, Aslanov, and Schnelzer (2021).</i>"

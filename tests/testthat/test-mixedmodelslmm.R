@@ -610,6 +610,7 @@ context("Linear Mixed Models")
   results <- jaspTools::runAnalysis("MixedModelsLMM", "debug.csv", options)
 
   test_that("ANOVA Summary table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["ANOVAsummary"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list("1, 24.95", "contGamma", 0.527100931518472, 0.411415824934018,
@@ -636,6 +637,7 @@ context("Linear Mixed Models")
   })
 
   test_that("Estimated Marginal Means table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["EMMsummary"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(0, -2.8707548076634, 74.9163062930063, 0.198742520673073, -0.728981056250254,
@@ -657,6 +659,7 @@ context("Linear Mixed Models")
   })
 
   test_that("Fixed Effects Estimates table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["FEsummary"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(38.9223595181119, 0.0403051401365741, 0.869070694356613, 0.24290397667326,
@@ -698,42 +701,49 @@ context("Linear Mixed Models")
   })
 
   test_that("Residual Variance Estimates table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES5"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(1.00616413589567, 1.01236626836269))
   })
 
   test_that("facFive: Variance Estimates table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(0.0677549614622954, 0.00459073480275714, "Intercept"))
   })
 
   test_that("facFive.1: Variance Estimates table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE2"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(0, 0, "contGamma"))
   })
 
   test_that("facFive.2: Variance Estimates table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE3"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(0, 0, "contBinom (1)"))
   })
 
   test_that("facFive.3: Variance Estimates table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE4"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(0.228131769511605, 0.0520441042604962, "facExperim (1)"))
   })
 
   test_that("facFive.4: Variance Estimates table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE5"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(0.0647185533564699, 0.00418849114855424, "facGender (1)"))
   })
 
   test_that("contrasts table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["contrastsMeans"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list("Contrast 1", 83.0044113444804, -0.262730556075712, -1.13773852048114,
@@ -744,6 +754,7 @@ context("Linear Mixed Models")
   })
 
   test_that("contrasts table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["contrastsTrends"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list("Contrast 1", 65.411617255302, -0.529236752035926, -1.10132600580273,
@@ -752,12 +763,14 @@ context("Linear Mixed Models")
   })
 
   test_that("Plot matches", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     plotName <- results[["results"]][["plots"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, "plot-lmm-2")
   })
 
   test_that("Estimated Trends table results match", {
+    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     table <- results[["results"]][["trendsSummary"]][["data"]]
     jaspTools::expect_equal_tables(table,
                                    list(62.1928798155519, "control", "f", -0.222000465198283, 1, 2.1437505300174e-49,
@@ -896,7 +909,7 @@ context("Linear Mixed Models")
   options$plotCiType <- "model"
   options$plotCiLevel <- 0.95
   options$plotEstimatesTable <- FALSE
-  options$plotBackgroundElement <- "boxjitter"
+  options$plotBackgroundElement <- "boxplot"
   options$plotLevelsByColor <- TRUE
   options$plotLevelsByFill <- FALSE
   options$plotLevelsByLinetype <- FALSE
@@ -968,7 +981,6 @@ context("Linear Mixed Models")
   })
 
   test_that("Plot matches", {
-    skip("temporarily disabled due to incompatibility with new ggplot2")
     plotName <- results[["results"]][["plots"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, "plot-lmm-4")
@@ -1003,7 +1015,7 @@ context("Linear Mixed Models")
   options$plotCiType <- "model"
   options$plotCiLevel <- 0.95
   options$plotEstimatesTable <- FALSE
-  options$plotBackgroundElement <- "boxjitter"
+  options$plotBackgroundElement <- "boxplot"
   options$plotLevelsByColor <- TRUE
   options$plotLevelsByFill <- FALSE
   options$plotLevelsByLinetype <- FALSE
@@ -1013,7 +1025,10 @@ context("Linear Mixed Models")
   options$plotSeparateLines <- list()
   options$plotHorizontalAxis <- list(list(variable = "facGender"))
   options$vovkSellke <- FALSE
-  options$randomEffects <- list(list(correlations = TRUE, value = "facFive"))
+  options$randomEffects <- list(list(correlations = TRUE, randomComponents = list(
+    list(randomSlopes = FALSE, value = "facGender"),
+    list(randomSlopes = FALSE, value = "debMiss30"),
+    list(randomSlopes = FALSE, value = c("facGender", "debMiss30"))), value = "facFive"))
   options$randomEffects[[1]]$randomComponents[[length(options$randomEffects[[1]]$randomComponents) + 1]] <- list(randomSlopes = TRUE, value = "Intercept")
   options$randomEffectEstimate <- FALSE
   options$randomVariables <- c("facFive")
@@ -1052,7 +1067,6 @@ context("Linear Mixed Models")
   })
 
   test_that("Plot matches", {
-    skip("temporarily disabled due to incompatibility with new ggplot2")
     plotName <- results[["results"]][["plots"]][["data"]]
     testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
     jaspTools::expect_equal_plots(testPlot, "plot-lmm-5")
