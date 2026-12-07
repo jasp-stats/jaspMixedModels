@@ -1,12 +1,14 @@
 context("Library: Larks and Owls")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in inst/examples/.
 
 test_that("MixedModelsGLMM results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Larks and Owls.jasp")
+  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Larks and Owls.jasp")
+  if (!file.exists(jaspFile)) # the tests run on the installed module (covr): inst/examples is examples there
+    jaspFile <- system.file("examples", "Larks and Owls.jasp", package = "jaspMixedModels")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspMixedModels::MixedModelsGLMM(
           data = NULL,
@@ -35,32 +37,32 @@ test_that("MixedModelsGLMM results match", {
 
   table <- results[["results"]][["EMMsummary"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("Evening", "Evening", 19.8882521269403, 17.5331271516195, 1, 1.27893086102747,
-     22.5597276084437, "Intermediate", "Evening", 17.3976390245511,
-     15.34512688625, 2, 1.11432640110528, 19.7246882265796, "Morning",
-     "Evening", 19.7010079391303, 16.2034162146547, 3, 1.96458544514276,
-     23.9535730413839, "Evening", "Morning", 23.012475460861, 20.2465704023378,
-     4, 1.50348271090832, 26.1562336886242, "Intermediate", "Morning",
-     17.8562156928807, 15.784356778245, 5, 1.12361658224584, 20.20002736571,
-     "Morning", "Morning", 14.0510133008749, 11.4679537816132, 6,
-     1.456299560736, 17.2158851126439))
+    list("Morning", "Morning", 14.0509975069996, 11.4679452251782, 1, 1.45629521447705,
+     17.2158592550864, "Intermediate", "Morning", 17.8561818856954,
+     15.7843305754057, 2, 1.12361232988629, 20.1999844093382, "Evening",
+     "Morning", 23.0122562341969, 20.2463808758062, 3, 1.50346644483238,
+     26.1559801841496, "Morning", "Evening", 19.7011609618681, 16.2035518076844,
+     4, 1.96459466428814, 23.9537447006753, "Intermediate", "Evening",
+     17.3976449570148, 15.3451363105676, 5, 1.11432435633455, 19.7246895644649,
+     "Evening", "Evening", 19.8880938333248, 17.5329915762118, 6,
+     1.27891838222134, 22.5595429395964))
 
   table <- results[["results"]][["contrastsMeans"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("Contrast 1", "<unicode>", 3.12422333392068, 1.16573220912141,
-     0.00176856669953906, 0.99924852714009, 3.12657286857594, 5.08271445871995,
-     "Contrast 2", "<unicode>", 0.458576668329563, -1.10812238124184,
-     0.566180112338901, 0.799350938042394, 0.573686282839193, 2.02527571790096,
-     "Contrast 3", "<unicode>", -5.64999463825543, -8.21143103842188,
-     1.53732076332382e-05, 1.30687932042156, -4.32327189662232, -3.08855823808898,
-     "Contrast 4", "<unicode>", -1.5018334774266, -8.97379161915969,
-     0.693621747143815, 3.81229359348995, -0.393944863006145, 5.97012466430648,
-     "Contrast 5", "<unicode>", -9.14870634779601, -17.2820436460815,
-     0.0274788984953063, 4.14973813929246, -2.20464666460999, -1.01536904951053,
-     "Contrast 6", "<unicode>", -2.66564666559112, -4.98663913870332,
-     0.0243850624758827, 1.18420159320268, -2.25100749812526, -0.344654192478908,
-     "Contrast 7", "<unicode>", -8.77421797217611, -11.9418773226514,
-     5.66778404449119e-08, 1.61618242756569, -5.4289774610357, -5.60655862170084
+    list("Contrast 1", "<unicode>", 5.65016345486856, 3.08870856433384,
+     1.53663796243471e-05, 1.30688875445628, 4.32336986266231, 8.21161834540328,
+     "Contrast 2", "<unicode>", -0.458536928680534, -2.02523454725302,
+     0.566213406243784, 0.799350207927494, -0.573637091894178, 1.10816068989196,
+     "Contrast 3", "<unicode>", -3.12416240087208, -5.08263540438296,
+     0.00176875948580394, 0.999239281414893, -3.12654081857987, -1.16568939736121,
+     "Contrast 4", "<unicode>", 7.6465232248115, 1.08834210627714,
+     0.0222997212949533, 3.34607225962541, 2.28522357902322, 14.2047043433459,
+     "Contrast 5", "<unicode>", 9.14819159865398, 1.01488469325207,
+     0.0274870322089245, 4.14972263243427, 2.20453085879804, 17.2814985040559,
+     "Contrast 6", "<unicode>", -6.1087003835491, -9.07670210420756,
+     5.48420991309864e-05, 1.51431441805548, -4.03397095788947, -3.14069866289063,
+     "Contrast 7", "<unicode>", -8.77432585574065, -11.9419891344698,
+     5.66587854873234e-08, 1.61618443181368, -5.4290374805146, -5.60666257701151
     ))
 
   plotName <- results[["results"]][["plots"]][["data"]]
