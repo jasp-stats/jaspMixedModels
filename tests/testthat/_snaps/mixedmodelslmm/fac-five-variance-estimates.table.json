@@ -2,8 +2,8 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "std": 1.7250367719672504e-05,
-      "var": 2.9757518646391915e-10,
+      "std": 0.06775496132507204,
+      "var": 0.004590734784162008,
       "variable": "Intercept"
     }
   ],

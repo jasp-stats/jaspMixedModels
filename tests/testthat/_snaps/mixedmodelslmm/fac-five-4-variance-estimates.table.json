@@ -2,14 +2,9 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "std": 0,
-      "var": 0,
-      "variable": "facGender (f)"
-    },
-    {
-      "std": 0.1538307492545545,
-      "var": 0.02366389941621762,
-      "variable": "facGender (m)"
+      "std": 0.06471855322339153,
+      "var": 0.0041884911313289615,
+      "variable": "facGender (1)"
     }
   ],
   "footnotes": [

@@ -2,58 +2,58 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "Chronotype": "Evening",
-      "TimeOfDay": "Evening",
-      "estimate": 19.888252127844503,
-      "lowerCI": 17.53312755793185,
+      "Chronotype": "Morning",
+      "TimeOfDay": "Morning",
+      "estimate": 14.050997500852839,
+      "lowerCI": 11.467944328173996,
       "number": 1,
-      "se": 1.2789306263947247,
-      "upperCI": 22.559727087696402
+      "se": 1.4562957714521396,
+      "upperCI": 17.215860586620842
     },
     {
       "Chronotype": "Intermediate",
-      "TimeOfDay": "Evening",
-      "estimate": 17.39763902690516,
-      "lowerCI": 15.345127336765055,
+      "TimeOfDay": "Morning",
+      "estimate": 17.856181872979942,
+      "lowerCI": 15.784330303939601,
       "number": 2,
-      "se": 1.1143261418531212,
-      "upperCI": 19.724687652823466
-    },
-    {
-      "Chronotype": "Morning",
-      "TimeOfDay": "Evening",
-      "estimate": 19.70100794098249,
-      "lowerCI": 16.2034171644821,
-      "number": 3,
-      "se": 1.9645848570511535,
-      "upperCI": 23.95357164175441
+      "se": 1.1236124792845024,
+      "upperCI": 20.199984727977817
     },
     {
       "Chronotype": "Evening",
       "TimeOfDay": "Morning",
-      "estimate": 23.012475463157507,
-      "lowerCI": 20.246570720864895,
-      "number": 4,
-      "se": 1.5034825275116737,
-      "upperCI": 26.156233282344417
-    },
-    {
-      "Chronotype": "Intermediate",
-      "TimeOfDay": "Morning",
-      "estimate": 17.856215696028926,
-      "lowerCI": 15.784356934980558,
-      "number": 5,
-      "se": 1.1236164935849102,
-      "upperCI": 20.200027172250625
+      "estimate": 23.012256224918968,
+      "lowerCI": 20.246380611259433,
+      "number": 3,
+      "se": 1.5034665929069333,
+      "upperCI": 26.155980504822686
     },
     {
       "Chronotype": "Morning",
-      "TimeOfDay": "Morning",
-      "estimate": 14.051013302398092,
-      "lowerCI": 11.467954371914399,
+      "TimeOfDay": "Evening",
+      "estimate": 19.701160954395828,
+      "lowerCI": 16.203550666486915,
+      "number": 4,
+      "se": 1.964595367667046,
+      "upperCI": 23.95374636953953
+    },
+    {
+      "Chronotype": "Intermediate",
+      "TimeOfDay": "Evening",
+      "estimate": 17.397644947510027,
+      "lowerCI": 15.345135881879914,
+      "number": 5,
+      "se": 1.1143245988539838,
+      "upperCI": 19.7246900939492
+    },
+    {
+      "Chronotype": "Evening",
+      "TimeOfDay": "Evening",
+      "estimate": 19.888093829674997,
+      "lowerCI": 17.532991225440984,
       "number": 6,
-      "se": 1.4562991926532525,
-      "upperCI": 17.21588423020644
+      "se": 1.2789185831321657,
+      "upperCI": 22.559543382649945
     }
   ],
   "footnotes": [

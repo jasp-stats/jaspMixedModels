@@ -2,13 +2,8 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "std": 0.10638965718866616,
-      "var": 0.011318759156721906,
-      "variable": "contBinom (0)"
-    },
-    {
-      "std": 0.043458789867265334,
-      "var": 0.001888666416727124,
+      "std": 0,
+      "var": 0,
       "variable": "contBinom (1)"
     }
   ],

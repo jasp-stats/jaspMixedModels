@@ -520,25 +520,9 @@ context("Linear Mixed Models")
     jaspTools::expect_snapshot_table(snapshotTableNode, "fixed-effects-estimates-2")
   })
 
-  test_that("facFive.2: Correlation Estimates table results match", {
-    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE3"]]
-    table <- snapshotTableNode[["data"]]
-    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-2-correlation-estimates")
-  })
-
-  test_that("facFive.3: Correlation Estimates table results match", {
-    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE4"]]
-    table <- snapshotTableNode[["data"]]
-    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-3-correlation-estimates")
-  })
-
-  test_that("facFive.4: Correlation Estimates table results match", {
-    skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
-    snapshotTableNode <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE5"]]
-    table <- snapshotTableNode[["data"]]
-    jaspTools::expect_snapshot_table(snapshotTableNode, "fac-five-4-correlation-estimates")
+  test_that("No correlations between random effects are estimated", {
+    collection <- results[["results"]][["REsummary"]][["collection"]]
+    expect_false(any(startsWith(names(collection), "REsummary_CE")))
   })
 
   test_that("Residual Variance Estimates table results match", {

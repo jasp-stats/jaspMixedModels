@@ -2,14 +2,9 @@
   "casesAcrossColumns": false,
   "data": [
     {
-      "std": 0.21909831452300066,
-      "var": 0.04800407142681972,
-      "variable": "facExperim (control)"
-    },
-    {
-      "std": 0.23925935757301922,
-      "var": 0.05724504018625387,
-      "variable": "facExperim (experimental)"
+      "std": 0.2281317695260504,
+      "var": 0.052044104267086985,
+      "variable": "facExperim (1)"
     }
   ],
   "footnotes": [

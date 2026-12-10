@@ -70,7 +70,8 @@ MixedModelsGLMM(
   trendsVariables = list(optionKey = "variable", types = list(), value = list()),
   type = "3",
   varianceCorrelationEstimate = FALSE,
-  vovkSellke = FALSE
+  vovkSellke = FALSE,
+  ...
 )
 }
 \arguments{
@@ -231,6 +232,9 @@ Defaults to \code{FALSE}.}
 
 \item{vovkSellke, }{Shows the maximum ratio of the likelihood of the obtained p-value under H1 vs the likelihood of the obtained p value under H0. For example, if the two-sided p-value equals .05, the Vovk-Sellke MPR equals 2.46, indicating that this p-value is at most 2.46 times more likely to occur under H1 than under H0.
 Defaults to \code{FALSE}.}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Generalized Linear Mixed Models allow you to model a linear relationship between one or more explanatory variable(s) and a dependent variable in cases where the observations are not independent, but clustered within one or several random effects grouping factors (e.g., repeated measures across participants or items, children within schools). They are generalizations of Linear Mixed Models and allow you to model response variables that are not continuous using different likelihoods and link functions.
