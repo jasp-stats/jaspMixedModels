@@ -300,94 +300,58 @@ context("Generalized Linear Mixed Models")
 
 
   test_that("ANOVA Summary table results match", {
-    table <- results[["results"]][["ANOVAsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "Variable1", 0.991431446812136, 0.000115332462996776, 1, "Variable7",
-                                        2.6498548038627e-08, 30.9483630999464, 1, "Variable1<unicode><unicode><unicode>Variable7",
-                                        0.528941245929824, 0.396425171878718))
+    table <- results[["results"]][["ANOVAsummary"]]
+    jaspTools::expect_snapshot_table(table, "anova-summary")
   })
 
   test_that("Estimated Marginal Means table results match", {
-    table <- results[["results"]][["EMMsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, 0.134346556802761, 0.676527258187159, 0.526204871639591, 1,
-                                        0.0706706360833217, 0.79750940103397, 2, 0.134346556802761,
-                                        0.690096706343528, 0.554820516270961, 2, 0.0633313417850653,
-                                        0.799163440522762, 1, 0.527784183943333, 0.48076506407191, 0.361880278948504,
-                                        3, 0.062438549626601, 0.601868592224231, 2, 0.527784183943333,
-                                        0.538667954839526, 0.423590622583212, 4, 0.0587080458859666,
-                                        0.649766554024045, 1, 0.921221811083906, 0.290735756446608,
-                                        0.183385182450686, 5, 0.0633119427468566, 0.427992128521476,
-                                        2, 0.921221811083906, 0.379742610160792, 0.249901315326978,
-                                        6, 0.0731304723655697, 0.529446117503751))
+    table <- results[["results"]][["EMMsummary"]]
+    jaspTools::expect_snapshot_table(table, "estimated-marginal-means")
   })
 
   test_that("Estimated Means and Confidence Intervals table results match", {
-    table <- results[["results"]][["EstimatesTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, 0.361880278948504, 0.48076506407191, 0.601868592224231, 2,
-                                        0.423590622583212, 0.538667954839526, 0.649766554024045))
+    table <- results[["results"]][["EstimatesTable"]]
+    jaspTools::expect_snapshot_table(table, "estimated-means-and-confidence-intervals")
   })
 
   test_that("Fixed Effects Estimates table results match", {
-    table <- results[["results"]][["FEsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1.01860368370636, 0.000128052773248238, 0.265941895068324, 3.83017381839995,
-                                        "Intercept", -0.00250993183560725, 0.99142639272476, 0.233576982993107,
-                                        -0.0107456299993451, "Variable1 (1)", -1.85604652448099, 7.52457226666802e-08,
-                                        0.345107290411604, -5.37817245838915, "Variable7", -0.215014524797075,
-                                        0.52880764755241, 0.341386533961396, -0.629827199983785, "Variable1<unicode><unicode><unicode>Variable7"
-                                   ))
+    table <- results[["results"]][["FEsummary"]]
+    jaspTools::expect_snapshot_table(table, "fixed-effects-estimates")
   })
 
   test_that("Variable0: Correlation Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "Intercept", 0.130789367261347, 1, "Variable1 (1)"))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE1"]]
+    jaspTools::expect_snapshot_table(table, "variable0-correlation-estimates")
   })
 
   test_that("Residual Variance Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, 1))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES1"]]
+    jaspTools::expect_snapshot_table(table, "residual-variance-estimates")
   })
 
   test_that("Variable0: Variance Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0.456802615394008, 0.208668629430806, "Intercept", 0.235377834347201,
-                                        0.0554027249019786, "Variable1 (1)"))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]]
+    jaspTools::expect_snapshot_table(table, "variable0-variance-estimates")
   })
 
-  test_that("contrasts table results match", {
-    table <- results[["results"]][["contrastsMeans"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", "<unicode>", 0.209331642271618, 0.0542445303255653,
-                                        0.0163073939348355, 0.0791233061165884, 2.64542392138865, 0.364451794327582,
-                                        "Contrast 2", "<unicode>", -0.0135694481563691, -0.18357601923892,
-                                        0.875548514414552, 0.0867505508158121, -0.156614702765149, 0.156437122926182
-                                   ))
+  test_that("Bernoulli logit marginal means contrasts results match", {
+    table <- results[["results"]][["contrastsMeans"]]
+    jaspTools::expect_snapshot_table(table, "bernoulli-logit-marginal-means-contrasts")
   })
 
-  test_that("contrasts table results match", {
-    table <- results[["results"]][["contrastsTrends"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", "<unicode>", 0.430029049594153, -0.908181573148447,
-                                        0.52880764755241, 0.682752175485795, 0.629827199983785, 1.76834068014641
-                                   ))
+  test_that("Bernoulli logit trends contrasts results match", {
+    table <- results[["results"]][["contrastsTrends"]]
+    jaspTools::expect_snapshot_table(table, "bernoulli-logit-trends-contrasts")
   })
 
   test_that("Sample sizes table results match", {
-    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_fitSizes"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(10, 300))
+    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_fitSizes"]]
+    jaspTools::expect_snapshot_table(table, "sample-sizes")
   })
 
   test_that("Fit statistics table results match", {
-    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_modelSummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(385.217480468647, 411.14395779124, 351.863777611662, 7, -185.608740234323
-                                   ))
+    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_modelSummary"]]
+    jaspTools::expect_snapshot_table(table, "fit-statistics")
   })
 
   test_that("Plot matches", {
@@ -397,12 +361,8 @@ context("Generalized Linear Mixed Models")
   })
 
   test_that("Estimated Trends table results match", {
-    table <- results[["results"]][["trendsSummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, -3.02560475765744, 1, 2.11353786433203e-05, 0.487018091966243,
-                                        -2.07106683758419, -4.25254599725988, -1.11652891751094, 2,
-                                        -2.58915824541817, 2, 0.000694938426723015, 0.483816244146133,
-                                        -1.64089583175631, -3.39156828984165, -0.692754539812031))
+    table <- results[["results"]][["trendsSummary"]]
+    jaspTools::expect_snapshot_table(table, "estimated-trends")
   })
 }
 
@@ -480,83 +440,48 @@ context("Generalized Linear Mixed Models")
 
 
   test_that("ANOVA Summary table results match", {
-    table <- results[["results"]][["ANOVAsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, "contNormal", 0.609594107923912, 0.260766411860658, 1, "facGender",
-                                        0.284327625868679, 1.14628764586067, 1, "contNormal<unicode><unicode><unicode>facGender",
-                                        0.33457776193542, 0.931098042304654))
+    table <- results[["results"]][["ANOVAsummary"]]
+    jaspTools::expect_snapshot_table(table, "anova-summary-2")
   })
 
   test_that("Estimated Marginal Means table results match", {
-    table <- results[["results"]][["EMMsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(-1.36358769374441, 0.149244029378276, "f", -0.357948919869974,
-                                        1, 0.564122485436689, 0.25877666796376, 0.576729078987818, 0.656436978626526,
-                                        -0.18874858754, -0.102631617037894, "f", -0.465632317985414,
-                                        2, 0.579481029909843, 0.185207842496507, -0.554142932904311,
-                                        0.260369083909626, 0.98609051866441, -0.354507263454064, "f",
-                                        -1.01489203089251, 3, 0.292732377650732, 0.336937195095151,
-                                        -1.05214641961375, 0.305877503984378, -1.36358769374441, -0.407989734747062,
-                                        "m", -0.979730682484735, 4, 0.161928612420611, 0.291709925410616,
-                                        -1.39861451122298, 0.163751212990612, -0.18874858754, -0.366884673848823,
-                                        "m", -0.730841927282632, 5, 0.0481855262534015, 0.185695888447266,
-                                        -1.97572857921951, -0.00292742041501315, 0.98609051866441, -0.325779612950584,
-                                        "m", -0.787115539841138, 6, 0.166340279126062, 0.235379798062369,
-                                        -1.38405936122123, 0.13555631393997))
+    table <- results[["results"]][["EMMsummary"]]
+    jaspTools::expect_snapshot_table(table, "estimated-marginal-means-2")
   })
 
   test_that("Estimated Means and Confidence Intervals table results match", {
-    table <- results[["results"]][["EstimatesTable"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("f", 0.320739352984108, 0.459127674282166, 0.602710455894467,
-                                        "m", 0.232437855334374, 0.356852521999701, 0.498832129892008
-                                   ))
+    table <- results[["results"]][["EstimatesTable"]]
+    jaspTools::expect_snapshot_table(table, "estimated-means-and-confidence-intervals-2")
   })
 
   test_that("Fixed Effects Estimates table results match", {
-    table <- results[["results"]][["FEsummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(-0.251689251201327, 0.0615661713134421, 0.134635856367069, -1.86940728861356,
-                                        "Intercept", -0.0897018938188372, 0.48643709680009, 0.128884475846304,
-                                        -0.695986799262056, "contNormal", 0.108591520764834, 0.419921634510777,
-                                        0.134635856367069, 0.80655721064953, "facGender (1)", -0.124689715284057,
-                                        0.333317461325264, 0.128884475846304, -0.967453329544131, "contNormal<unicode><unicode><unicode>facGender (1)"
-                                   ))
+    table <- results[["results"]][["FEsummary"]]
+    jaspTools::expect_snapshot_table(table, "fixed-effects-estimates-2")
   })
 
   test_that("Residual Variance Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(1, 1))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_RES1"]]
+    jaspTools::expect_snapshot_table(table, "residual-variance-estimates-2")
   })
 
   test_that("facFive: Variance Estimates table results match", {
-    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(0, 0, "Intercept"))
+    table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]]
+    jaspTools::expect_snapshot_table(table, "fac-five-variance-estimates")
   })
 
   test_that("contrasts table results match", {
-    table <- results[["results"]][["contrastsMeans"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", "<unicode>", 0.25187564641617, -0.211704827210082,
-                                        0.286920844138782, 0.236524996011618, 1.06490075325399, 0.715456120042422,
-                                        "Contrast 2", "<unicode>", 0.25187564641617, -0.211704827210082,
-                                        0.286920844138782, 0.236524996011619, 1.06490075325399, 0.715456120042422
-                                   ))
+    table <- results[["results"]][["contrastsMeans"]]
+    jaspTools::expect_snapshot_table(table, "contrasts")
   })
 
   test_that("Sample sizes table results match", {
-    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_fitSizes"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(5, 100))
+    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_fitSizes"]]
+    jaspTools::expect_snapshot_table(table, "sample-sizes-2")
   })
 
   test_that("Fit statistics table results match", {
-    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_modelSummary"]][["data"]]
-    jaspTools::expect_equal_tables(table,
-                                   list(143.384651734201, 156.410502664141, 133.384651734201, 5, -66.6923258671005
-                                   ))
+    table <- results[["results"]][["fitSummary"]][["collection"]][["fitSummary_modelSummary"]]
+    jaspTools::expect_snapshot_table(table, "fit-statistics-2")
   })
 
   test_that("Plot matches", {

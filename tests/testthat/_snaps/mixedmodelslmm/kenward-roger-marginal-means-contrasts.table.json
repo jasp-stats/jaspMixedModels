@@ -1,0 +1,116 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "contrast": "Contrast 1",
+      "df": 83.00441137956682,
+      "estimate": -0.26273055615558344,
+      "lowerCI": -1.1377385205561457,
+      "pval": 0.5519954369966593,
+      "se": 0.4399328034974145,
+      "stat": -0.5972061052663183,
+      "upperCI": 0.6122774082449789,
+      "vovkSellke": 1
+    },
+    {
+      "contrast": "Contrast 2",
+      "df": 79.60611111703957,
+      "estimate": -0.6627267258168507,
+      "lowerCI": -2.7762319435398077,
+      "pval": 0.5343680684328207,
+      "se": 1.061948406092544,
+      "stat": -0.6240667832963412,
+      "upperCI": 1.4507784919061062,
+      "vovkSellke": 1
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": [
+        "pval"
+      ],
+      "myOrder": 25,
+      "rows": null,
+      "symbol": "†",
+      "text": "P-values are not adjusted."
+    },
+    {
+      "cols": [
+        "vovkSellke"
+      ],
+      "myOrder": 26,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value, the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "contrastsMeans",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "contrast",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        ".footnotes": [
+          0
+        ],
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        ".footnotes": [
+          1
+        ],
+        "format": "sf:4;dp:3",
+        "name": "vovkSellke",
+        "title": "VS-MPR",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "contrasts"
+}

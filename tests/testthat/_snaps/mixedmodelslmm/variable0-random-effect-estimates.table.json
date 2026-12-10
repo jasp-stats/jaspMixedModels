@@ -1,0 +1,81 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col1": 0.40277535829133315,
+      "col2": 0.1426895406059999,
+      "level": "1"
+    },
+    {
+      "col1": -0.10616042215915586,
+      "col2": 0.032423030776148415,
+      "level": "2"
+    },
+    {
+      "col1": -0.08315336383984334,
+      "col2": 0.020278822467655416,
+      "level": "3"
+    },
+    {
+      "col1": 0.07607065104039526,
+      "col2": -0.03686077855964703,
+      "level": "4"
+    },
+    {
+      "col1": 0.030779609465143763,
+      "col2": 0.014164180931460098,
+      "level": "5"
+    },
+    {
+      "col1": 0.20168651100718243,
+      "col2": 0.0030237848477654497,
+      "level": "6"
+    },
+    {
+      "col1": 0.24730939896122664,
+      "col2": 0.04932682397629329,
+      "level": "7"
+    },
+    {
+      "col1": -0.4890827644208196,
+      "col2": -0.0653495722257102,
+      "level": "8"
+    },
+    {
+      "col1": -0.23145521114865894,
+      "col2": -0.13565736944108467,
+      "level": "9"
+    },
+    {
+      "col1": -0.04876976719679131,
+      "col2": -0.02403846337887818,
+      "level": "10"
+    }
+  ],
+  "footnotes": [],
+  "name": "REEstimatesSummary_REEstimates1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "level",
+        "title": "Variable0",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col1",
+        "title": "(Intercept)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "col2",
+        "title": "Variable11",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Variable0: Random Effect Estimates"
+}

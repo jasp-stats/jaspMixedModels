@@ -1,0 +1,103 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "contrast": "Contrast 1",
+      "df": "∞",
+      "estimate": 0.2518756464161699,
+      "lowerCI": -0.21170482721008216,
+      "pval": 0.28692084413878205,
+      "se": 0.23652499601161847,
+      "stat": 1.0649007532539916,
+      "upperCI": 0.7154561200424219
+    },
+    {
+      "contrast": "Contrast 2",
+      "df": "∞",
+      "estimate": 0.2518756464161699,
+      "lowerCI": -0.21170482721008227,
+      "pval": 0.28692084413878205,
+      "se": 0.23652499601161853,
+      "stat": 1.0649007532539914,
+      "upperCI": 0.7154561200424221
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Results are not on the response scale and might be misleading."
+    },
+    {
+      "cols": [
+        "pval"
+      ],
+      "myOrder": 23,
+      "rows": null,
+      "symbol": "†",
+      "text": "P-values are adjusted using Multivariate-t adjustment."
+    }
+  ],
+  "name": "contrastsMeans",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "contrast",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        ".footnotes": [
+          1
+        ],
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "contrasts"
+}

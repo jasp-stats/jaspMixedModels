@@ -1,0 +1,102 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Variable1": "1",
+      "lowerCI": -3.0256299700789073,
+      "number": 1,
+      "pval": 2.1149543803387846e-05,
+      "se": 0.4870339089546247,
+      "slope": -2.071061049278083,
+      "stat": -4.252396006108555,
+      "upperCI": -1.1164921284772593
+    },
+    {
+      "Variable1": "2",
+      "lowerCI": -2.5893094595558295,
+      "number": 2,
+      "pval": 0.0006943613815644546,
+      "se": 0.4838239209249717,
+      "slope": -1.6410319996839302,
+      "stat": -3.3917959172969683,
+      "upperCI": -0.692754539812031
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Results are not on the response scale and might be misleading."
+    },
+    {
+      "cols": [
+        "pval"
+      ],
+      "myOrder": 23,
+      "rows": null,
+      "symbol": "†",
+      "text": "P-values correspond to test of null hypothesis against 0."
+    }
+  ],
+  "name": "trendsSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "number",
+        "title": "Row",
+        "type": "integer"
+      },
+      {
+        "name": "Variable1",
+        "title": "Variable1",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "slope",
+        "title": "Variable7 (slope)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        ".footnotes": [
+          1
+        ],
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Trends"
+}

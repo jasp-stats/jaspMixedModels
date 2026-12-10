@@ -1,0 +1,83 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df": "1, 64.20",
+      "effect": "facGender",
+      "pval": 0.2528661742584129,
+      "stat": 1.3312165485405785
+    },
+    {
+      "df": "1, 65.18",
+      "effect": "debMiss30",
+      "pval": 0.1996393891766479,
+      "stat": 1.6789088002452013
+    },
+    {
+      "df": "1, 62.40",
+      "effect": "facGender ✻ debMiss30",
+      "pval": 0.30469510414254314,
+      "stat": 1.0710824164693242
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "30 observations were removed due to missing values."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Model terms tested with Satterthwaite method."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The following variable is used as a random effects grouping factor: 'facFive'."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type II Sum of Squares"
+    }
+  ],
+  "name": "ANOVAsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "effect",
+        "title": "Effect",
+        "type": "string"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "ANOVA Summary"
+}

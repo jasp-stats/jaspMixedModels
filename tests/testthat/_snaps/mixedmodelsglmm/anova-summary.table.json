@@ -1,0 +1,90 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df": 1,
+      "effect": "Variable1",
+      "pval": 0.991400476498362,
+      "stat": 0.00011616772098932415
+    },
+    {
+      "df": 1,
+      "effect": "Variable7",
+      "pval": 2.6498548038626995e-08,
+      "stat": 30.948363099946448
+    },
+    {
+      "df": 1,
+      "effect": "Variable1 ✻ Variable7",
+      "pval": 0.5289408197715935,
+      "stat": 0.39642599189858174
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "'1' level coded as success."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Generalized linear mixed model with Bernoulli family and logit link function."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Model terms tested with likelihood ratio tests method."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The following variable is used as a random effects grouping factor: 'Variable0'."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type III Sum of Squares"
+    }
+  ],
+  "name": "ANOVAsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "effect",
+        "title": "Effect",
+        "type": "string"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "ChiSq",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "ANOVA Summary"
+}

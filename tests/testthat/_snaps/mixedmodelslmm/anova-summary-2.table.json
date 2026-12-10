@@ -1,0 +1,189 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df": "1, 24.95",
+      "effect": "contGamma",
+      "pval": 0.5271009315019801,
+      "stat": 0.4114158249659504,
+      "vovkSellke": 1
+    },
+    {
+      "df": "1, 36.43",
+      "effect": "contBinom",
+      "pval": 0.9857453231381126,
+      "stat": 0.00032362518304580314,
+      "vovkSellke": 1
+    },
+    {
+      "df": "1, 26.72",
+      "effect": "facExperim",
+      "pval": 0.768251434724003,
+      "stat": 0.08861217742216845,
+      "vovkSellke": 1
+    },
+    {
+      "df": "1, 36.32",
+      "effect": "facGender",
+      "pval": 0.24485780199687882,
+      "stat": 1.3972960181862861,
+      "vovkSellke": 1.0677596637481375
+    },
+    {
+      "df": "1, 78.38",
+      "effect": "contGamma ✻ contBinom",
+      "pval": 0.8251799791879453,
+      "stat": 0.049118914155744944,
+      "vovkSellke": 1
+    },
+    {
+      "df": "1, 62.85",
+      "effect": "contGamma ✻ facExperim",
+      "pval": 0.8803073401617522,
+      "stat": 0.022859478012779287,
+      "vovkSellke": 1
+    },
+    {
+      "df": "1, 71.72",
+      "effect": "contBinom ✻ facExperim",
+      "pval": 0.27596562258986873,
+      "stat": 1.2051550383701377,
+      "vovkSellke": 1.0354053080989174
+    },
+    {
+      "df": "1, 77.35",
+      "effect": "contGamma ✻ facGender",
+      "pval": 0.6797354477718475,
+      "stat": 0.1717190935843592,
+      "vovkSellke": 1
+    },
+    {
+      "df": "1, 75.46",
+      "effect": "contBinom ✻ facGender",
+      "pval": 0.5540577357090323,
+      "stat": 0.3532486071535485,
+      "vovkSellke": 1
+    },
+    {
+      "df": "1, 72.10",
+      "effect": "facExperim ✻ facGender",
+      "pval": 0.046067492473841634,
+      "stat": 4.120102219324104,
+      "vovkSellke": 2.5947291799371612
+    },
+    {
+      "df": "1, 70.07",
+      "effect": "contGamma ✻ contBinom ✻ facExperim",
+      "pval": 0.279276477161659,
+      "stat": 1.1889514619382113,
+      "vovkSellke": 1.03269634917882
+    },
+    {
+      "df": "1, 76.77",
+      "effect": "contGamma ✻ contBinom ✻ facGender",
+      "pval": 0.5153472621891426,
+      "stat": 0.4271426638316981,
+      "vovkSellke": 1
+    },
+    {
+      "df": "1, 62.07",
+      "effect": "contGamma ✻ facExperim ✻ facGender",
+      "pval": 0.07477534513466193,
+      "stat": 3.2844787685890875,
+      "vovkSellke": 1.8971420420643361
+    },
+    {
+      "df": "1, 76.56",
+      "effect": "contBinom ✻ facExperim ✻ facGender",
+      "pval": 0.24468565231846498,
+      "stat": 1.3744388676133177,
+      "vovkSellke": 1.0679770781673237
+    },
+    {
+      "df": "1, 77.58",
+      "effect": "contGamma ✻ contBinom ✻ facExperim ✻ facGender",
+      "pval": 0.12348315808827731,
+      "stat": 2.4250074762077904,
+      "vovkSellke": 1.424323600670693
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "Warning:",
+      "text": "Model fit is singular. Specified random effects parameters (random intercepts and random slopes) cannot be estimated from the available data. Carefully reduce the random effects structure, but this practice might inflate the reported p-value, and invalidates the analysis."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Model terms tested with Kenward-Roger method."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The following variable is used as a random effects grouping factor: 'facFive'."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Type III Sum of Squares"
+    },
+    {
+      "cols": [
+        "pvalBootVS",
+        "vovkSellke"
+      ],
+      "myOrder": 14,
+      "rows": null,
+      "symbol": "*",
+      "text": "Vovk-Sellke Maximum <em>p<\/em>-Ratio: Based on a two-sided <em>p<\/em>-value, the maximum possible odds in favor of H₁ over H₀ equals 1/(-e <em>p<\/em> log(<em>p<\/em>)) for <em>p<\/em> ≤ .37 (Sellke, Bayarri, & Berger, 2001)."
+    }
+  ],
+  "name": "ANOVAsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "effect",
+        "title": "Effect",
+        "type": "string"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "F",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      },
+      {
+        ".footnotes": [
+          4
+        ],
+        "format": "sf:4;dp:3",
+        "name": "vovkSellke",
+        "title": "VS-MPR",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "ANOVA Summary"
+}
