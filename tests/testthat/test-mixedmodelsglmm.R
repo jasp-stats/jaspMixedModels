@@ -3,8 +3,7 @@ context("Generalized Linear Mixed Models")
 
 ### bernoulli + logit, default, all selected output using LRT testMethod
 {
-  skip_on_os("mac")   # problems with precision outside of windows
-  skip_on_os("linux") # problems with precision outside of windows
+  skip_on_os("mac") # existing precision differences on macOS
   options <- jaspTools::analysisOptions("MixedModelsGLMM")
   options$contrasts <- list(list(isContrast = FALSE, levels = c("1", "2", "3", "4",
                                                                 "5", "6"), name = "cA", values = c("1", "2", "1", "2", "1", "2"
@@ -310,40 +309,40 @@ context("Generalized Linear Mixed Models")
   test_that("Estimated Marginal Means table results match", {
     table <- results[["results"]][["EMMsummary"]][["data"]]
     jaspTools::expect_equal_tables(table,
-                                   list(1, 0.134346556802761, 0.676527258187159, 0.526204871639591, 1,
-                                        0.0706706360833217, 0.79750940103397, 2, 0.134346556802761,
-                                        0.690096706343528, 0.554820516270961, 2, 0.0633313417850653,
-                                        0.799163440522762, 1, 0.527784183943333, 0.48076506407191, 0.361880278948504,
-                                        3, 0.062438549626601, 0.601868592224231, 2, 0.527784183943333,
-                                        0.538667954839526, 0.423590622583212, 4, 0.0587080458859666,
+                                   list(1, 0.134346556802761, 0.676527258187159, 0.526103431498136, 1,
+                                        0.0706706360833217, 0.797573933100339, 2, 0.134346556802761,
+                                        0.690096706343528, 0.554727726515206, 2, 0.0633827528902431,
+                                        0.799163440522762, 1, 0.527784183943333, 0.48076506407191, 0.361799359278661,
+                                        3, 0.0624791024026803, 0.601868592224231, 2, 0.527784183943333,
+                                        0.538667954839526, 0.423528777697696, 4, 0.0587080458859666,
                                         0.649766554024045, 1, 0.921221811083906, 0.290735756446608,
-                                        0.183385182450686, 5, 0.0633119427468566, 0.427992128521476,
+                                        0.183304923352933, 5, 0.0633605297903513, 0.428094335214553,
                                         2, 0.921221811083906, 0.379742610160792, 0.249901315326978,
-                                        6, 0.0731304723655697, 0.529446117503751))
+                                        6, 0.0731564773780017, 0.529494284301156))
   })
 
   test_that("Estimated Means and Confidence Intervals table results match", {
     table <- results[["results"]][["EstimatesTable"]][["data"]]
     jaspTools::expect_equal_tables(table,
-                                   list(1, 0.361880278948504, 0.48076506407191, 0.601868592224231, 2,
-                                        0.423590622583212, 0.538667954839526, 0.649766554024045))
+                                   list(1, 0.361799359278661, 0.48076506407191, 0.601868592224231, 2,
+                                        0.423528777697696, 0.538667954839526, 0.649766554024045))
   })
 
   test_that("Fixed Effects Estimates table results match", {
     table <- results[["results"]][["FEsummary"]][["data"]]
     jaspTools::expect_equal_tables(table,
-                                   list(1.01860368370636, 0.000128052773248238, 0.265941895068324, 3.83017381839995,
-                                        "Intercept", -0.00250993183560725, 0.99142639272476, 0.233576982993107,
-                                        -0.0107456299993451, "Variable1 (1)", -1.85604652448099, 7.52457226666802e-08,
-                                        0.345107290411604, -5.37817245838915, "Variable7", -0.215014524797075,
-                                        0.52880764755241, 0.341386533961396, -0.629827199983785, "Variable1<unicode><unicode><unicode>Variable7"
+                                   list(1.01860368370636, 0.000128052773248238, 0.26609826520042, 3.82804588401762,
+                                        "Intercept", -0.00250993183560725, 0.99142639272476, 0.233758495499815,
+                                        -0.0108312003247027, "Variable1 (1)", -1.85604652448099, 7.52457226666802e-08,
+                                        0.345297851747934, -5.37539326861139, "Variable7", -0.215014524797075,
+                                        0.529088862932936, 0.341637581680092, -0.629397486760659, "Variable1<unicode><unicode><unicode>Variable7"
                                    ))
   })
 
   test_that("Variable0: Correlation Estimates table results match", {
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_CE1"]][["data"]]
     jaspTools::expect_equal_tables(table,
-                                   list(1, "Intercept", 0.130789367261347, 1, "Variable1 (1)"))
+                                   list(1, "Intercept", 0.130719041729872, 1, "Variable1 (1)"))
   })
 
   test_that("Residual Variance Estimates table results match", {
@@ -355,25 +354,25 @@ context("Generalized Linear Mixed Models")
   test_that("Variable0: Variance Estimates table results match", {
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]][["data"]]
     jaspTools::expect_equal_tables(table,
-                                   list(0.456802615394008, 0.208668629430806, "Intercept", 0.235377834347201,
+                                   list(0.456860538295591, 0.208668629430806, "Intercept", 0.235377834347201,
                                         0.0554027249019786, "Variable1 (1)"))
   })
 
   test_that("contrasts table results match", {
     table <- results[["results"]][["contrastsMeans"]][["data"]]
     jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", "<unicode>", 0.209331642271618, 0.0542445303255653,
-                                        0.0163073939348355, 0.0791233061165884, 2.64542392138865, 0.364451794327582,
-                                        "Contrast 2", "<unicode>", -0.0135694481563691, -0.18357601923892,
-                                        0.875548514414552, 0.0867505508158121, -0.156614702765149, 0.156437122926182
+                                   list("Contrast 1", "<unicode>", 0.209365702478423, 0.0541466074161389,
+                                        0.016402148418893, 0.0791948710724445, 2.64367754683132, 0.364584797540707,
+                                        "Contrast 2", "<unicode>", -0.0135694481563691, -0.183752603356302,
+                                        0.875550390781833, 0.0867505508158121, -0.156614702765149, 0.156559705270814
                                    ))
   })
 
   test_that("contrasts table results match", {
     table <- results[["results"]][["contrastsTrends"]][["data"]]
     jaspTools::expect_equal_tables(table,
-                                   list("Contrast 1", "<unicode>", 0.430029049594153, -0.908181573148447,
-                                        0.52880764755241, 0.682752175485795, 0.629827199983785, 1.76834068014641
+                                   list("Contrast 1", "<unicode>", 0.430051670584881, -0.909143041131808,
+                                        0.529088862932936, 0.683275163360188, 0.629397486760659, 1.76924638230157
                                    ))
   })
 
@@ -399,10 +398,10 @@ context("Generalized Linear Mixed Models")
   test_that("Estimated Trends table results match", {
     table <- results[["results"]][["trendsSummary"]][["data"]]
     jaspTools::expect_equal_tables(table,
-                                   list(1, -3.02560475765744, 1, 2.11353786433203e-05, 0.487018091966243,
-                                        -2.07106683758419, -4.25254599725988, -1.11652891751094, 2,
-                                        -2.58915824541817, 2, 0.000694938426723015, 0.483816244146133,
-                                        -1.64089583175631, -3.39156828984165, -0.692754539812031))
+                                   list(1, -3.02560475765744, 1, 2.11353786433203e-05, 0.487414113029984,
+                                        -2.07106683758419, -4.24923597383989, -1.11652891751094, 2,
+                                        -2.58984042474388, 2, 0.000694938426723015, 0.484067319383492,
+                                        -1.64089583175631, -3.39020183132685, -0.6923314005749))
   })
 }
 
