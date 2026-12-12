@@ -1174,34 +1174,25 @@
   if (length(mapping) == 0)
     mapping <- ""
 
-  # specify data_arg
-  if (options$plotBackgroundElement == "jitter")
-    data_arg <- list(
-      position =
-        ggplot2::position_jitterdodge(
-          jitter.width  = options$plotJitterWidth,
-          jitter.height = options$plotJitterHeight,
-          dodge.width   = options$plotDodge
-        )
-    )
-  else if (options$plotBackgroundElement == "violin")
-    data_arg <- list(width = options$plotElementWidth)
-  else if (options$plotBackgroundElement == "boxplot")
-    data_arg <- list(width = options$plotElementWidth)
-  else if (options$plotBackgroundElement == "count")
-    data_arg <- list()
-  else if (options$plotBackgroundElement == "beeswarm") # disabled due to package loading
-    data_arg <- list(dodge.width = options$plotDodge)
-  else if (options$plotBackgroundElement == "boxjitter") # temporarily disabled due to incompatibility with new ggplot
-    data_arg <- list(
-      width             = options$plotElementWidth,
-      jitter.width      = options$plotJitterWidth,
-      jitter.height     = options$plotJitterHeight,
-      outlier.intersect = TRUE
-    )
-
+  # Store the realized jitter seed so redrawing reproduces the positions
+  # without advancing the RNG.
+  backgroundArgs <- switch(
+    options$plotBackgroundElement,
+    jitter = list(
+      jitter.width  = options$plotJitterWidth,
+      jitter.height = options$plotJitterHeight,
+      dodge.width   = options$plotDodge,
+      seed          = sample.int(.Machine$integer.max, 1L)
+    ),
+    violin    = list(width = options$plotElementWidth),
+    boxplot   = list(width = options$plotElementWidth),
+    count     = list(),
+    beeswarm  = list(dodge.width = options$plotDodge),
+    boxjitter = list(width = options$plotElementWidth, jitter.width = options$plotJitterWidth,
+                     jitter.height = options$plotJitterHeight, outlier.intersect = TRUE)
+  )
   if (options$plotBackgroundColor != "none" && options$plotBackgroundElement != "jitter" && "color" %in% mapping)
-    data_arg$color <- options$plotBackgroundColor
+    backgroundArgs$color <- options$plotBackgroundColor
 
   # deal with type II SS
   if (type %in% c("LMN", "GLMM")) {
@@ -1212,32 +1203,25 @@
   }
 
   .setSeedJASP(options)
-  p <- try(
-    afex::afex_plot(
-      model,
-      dv          = options$dependent,
+  plotData <- try({
+    .mmGetPlotElementFun(options$plotBackgroundElement)
+    prepareArgs <- list(
+      object      = model,
       x           = unlist(options$plotHorizontalAxis),
       trace       = if (length(options$plotSeparateLines) != 0) unlist(options$plotSeparateLines),
       panel       = if (length(options$plotSeparatePlots) != 0) unlist(options$plotSeparatePlots),
       id          = options$plotBackgroundData,
-      data_geom   = .mmGetPlotElementFun(options[["plotBackgroundElement"]]),
-      mapping     = mapping,
       error       = options$plotCiType,
       error_level = options$plotCiLevel,
-      data_alpha  = options$plotTransparency,
-      data_arg    = if (length(data_arg) != 0) data_arg,
-      error_arg   = list(
-        width = 0,
-        size  = .5 * options$plotRelativeSizeData
-      ),
-      point_arg   = list(size = 1.5 * options$plotRelativeSizeData),
-      line_arg    = list(size = .5 * options$plotRelativeSizeData),
-      legend_title = paste(unlist(options$plotSeparateLines), collapse = "\n"),
-      dodge       = options$plotDodge
-    ))
+      return      = "data"
+    )
+    if (!inherits(model, c("mixed", "merMod")))
+      prepareArgs$dv <- options$dependent
+    do.call(afex::afex_plot, prepareArgs)
+  })
 
-  if (jaspBase::isTryError(p)) {
-    plots$setError(p)
+  if (jaspBase::isTryError(plotData)) {
+    plots$setError(plotData)
     return()
   }
 
@@ -1246,63 +1230,31 @@
     return()
   }
 
-  # fix the axis
-  p <- .mmFixPlotAxis(p)
-
-  # fix names of the variables
-  p <- p + ggplot2::labs(x = unlist(options$plotHorizontalAxis), y = options$dependent)
-
-  # add theme
-  if (options$plotTheme == "jasp") {
-
-    p <- jaspGraphs::themeJasp(p, legend.position = options$plotLegendPosition)
-
-  } else  if (options$plotTheme != "jasp") {
-
-    p <- p + switch(
-      options$plotTheme,
-      "whiteBackground"      = ggplot2::theme_bw()       + ggplot2::theme(legend.position = "bottom"),
-      "light"   = ggplot2::theme_light()    + ggplot2::theme(legend.position = "bottom"),
-      "minimal" = ggplot2::theme_minimal()  + ggplot2::theme(legend.position = "bottom"),
-      "pubr"    = jaspGraphs::themePubrRaw(legend = options$plotLegendPosition),
-      "apa"     = jaspGraphs::themeApaRaw(legend.pos = switch(
-        options$plotLegendPosition,
-        "none"   = "none",
-        "bottom" = "bottommiddle",
-        "right"  = "bottomright",
-        "top"    = "topmiddle",
-        "left"   = "bottomleft"
-      ))
+  trace <- unlist(options$plotSeparateLines)
+  plotColumns <- c("x", "y", "panel", if (length(trace)) "trace")
+  plots$plotObject <- jaspGraphs::createJaspPlotRecipe(
+    fun = "jaspMixedModels:::.mmDrawModelPlot",
+    args = list(
+      means = plotData$means[c(plotColumns, "lower", "upper")],
+      data = plotData$data[plotColumns],
+      xLabel = unlist(options$plotHorizontalAxis),
+      yLabel = options$dependent,
+      trace = trace,
+      mapping = mapping,
+      showIntervals = options$plotCiType != "none",
+      backgroundElement = options$plotBackgroundElement,
+      backgroundArgs = backgroundArgs,
+      transparency = options$plotTransparency,
+      dodge = options$plotDodge,
+      plotTheme = options$plotTheme,
+      legendPosition = options$plotLegendPosition,
+      dataSize = options$plotRelativeSizeData,
+      textSize = options$plotRelativeSizeText
     )
-
-    p <- p + ggplot2::theme(
-      legend.text  = ggplot2::element_text(size = ggplot2::rel(options$plotRelativeSizeText)),
-      legend.title = ggplot2::element_text(size = ggplot2::rel(options$plotRelativeSizeText)),
-      axis.text    = ggplot2::element_text(size = ggplot2::rel(options$plotRelativeSizeText)),
-      axis.title   = ggplot2::element_text(size = ggplot2::rel(options$plotRelativeSizeText)),
-      legend.position = options$plotLegendPosition
-    )
-
-  }
-
-
-  plots$plotObject <- p
+  )
 
   if (options$plotEstimatesTable) {
-    plotData <- afex::afex_plot(
-      model,
-      x           = unlist(options$plotHorizontalAxis),
-      dv          = options$dependent,
-      trace       = if (length(options$plotSeparateLines) != 0)
-        unlist(options$plotSeparateLines),
-      panel       = if (length(options$plotSeparatePlots) != 0)
-        unlist(options$plotSeparatePlots),
-      id          = options$plotBackgroundData,
-      data_geom   = .mmGetPlotElementFun(options[["plotBackgroundElement"]]),
-      error       = options$plotCiType,
-      error_level = options$plotCiLevel,
-      return      = "data"
-    )$means
+    plotData <- plotData$means
 
     EstimatesTable <- createJaspTable(title = if(options$plotCiType == "none") gettext("Estimated Means") else gettext("Estimated Means and Confidence Intervals"))
     EstimatesTable$position <- 5
@@ -1353,6 +1305,51 @@
   }
 
   return()
+}
+
+.mmDrawModelPlot <- function(means, data, xLabel, yLabel, trace, mapping, showIntervals,
+                             backgroundElement, backgroundArgs, transparency, dodge, plotTheme,
+                             legendPosition, dataSize, textSize) {
+  if (backgroundElement == "jitter")
+    backgroundArgs <- list(position = do.call(ggplot2::position_jitterdodge, backgroundArgs))
+
+  args <- list(
+    means = means, data = data, mapping = mapping,
+    error_plot = showIntervals, error_arg = list(width = 0, size = .5 * dataSize),
+    data_geom = .mmGetPlotElementFun(backgroundElement),
+    data_alpha = transparency, data_arg = backgroundArgs,
+    point_arg = list(size = 1.5 * dataSize),
+    legend_title = paste(trace, collapse = "\n")
+  )
+  if (length(trace)) {
+    args$dodge <- dodge
+    args$line_arg <- list(size = .5 * dataSize)
+    p <- do.call(afex::interaction_plot, args)
+  } else {
+    p <- do.call(afex::oneway_plot, args)
+  }
+
+  p <- .mmFixPlotAxis(p) + ggplot2::labs(x = xLabel, y = yLabel)
+  if (plotTheme == "jasp")
+    return(jaspGraphs::themeJasp(p, legend.position = legendPosition))
+
+  p + switch(
+    plotTheme,
+    whiteBackground = ggplot2::theme_bw(),
+    light = ggplot2::theme_light(),
+    minimal = ggplot2::theme_minimal(),
+    pubr = jaspGraphs::themePubrRaw(legend = legendPosition),
+    apa = jaspGraphs::themeApaRaw(legend.pos = switch(
+      legendPosition, none = "none", bottom = "bottommiddle", right = "bottomright",
+      top = "topmiddle", left = "bottomleft"
+    ))
+  ) + ggplot2::theme(
+    legend.text = ggplot2::element_text(size = ggplot2::rel(textSize)),
+    legend.title = ggplot2::element_text(size = ggplot2::rel(textSize)),
+    axis.text = ggplot2::element_text(size = ggplot2::rel(textSize)),
+    axis.title = ggplot2::element_text(size = ggplot2::rel(textSize)),
+    legend.position = legendPosition
+  )
 }
 
 .mmGetPlotElementFun <- function(element = c("jitter", "violin", "boxplot", "count", "beeswarm", "boxjitter"), prefix = "geom_") {

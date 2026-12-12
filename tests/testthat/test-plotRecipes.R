@@ -1,3 +1,44 @@
+test_that("model plots draw repeatedly from prepared means and background data", {
+  withr::local_options(lifecycle_verbosity = "quiet")
+  withr::local_seed(42)
+  data <- transform(lme4::sleepstudy, Day = factor(Days), Group = factor(as.integer(Subject) %% 2))
+  model <- lme4::lmer(Reaction ~ Day * Group + (1 | Subject), data = data)
+  testthat::local_mocked_bindings(
+    createJaspPlot = function(...) {
+      plot <- new.env(parent = emptyenv())
+      plot$dependOn <- function(...) NULL
+      plot
+    },
+    .package = "jaspMixedModels"
+  )
+
+  options <- list(
+    dependent = "Reaction", plotHorizontalAxis = "Day", plotSeparatePlots = character(),
+    plotLegendPosition = "right", plotBackgroundData = "Subject", plotLevelsByColor = TRUE,
+    plotLevelsByShape = FALSE, plotLevelsByLinetype = FALSE, plotLevelsByFill = FALSE,
+    plotBackgroundElement = "jitter", plotBackgroundColor = "none", plotJitterWidth = .1,
+    plotJitterHeight = 0, plotDodge = .5, plotCiType = "model", plotCiLevel = .95,
+    plotTransparency = .5, plotRelativeSizeData = 1, plotRelativeSizeText = 1,
+    plotTheme = "jasp", plotEstimatesTable = FALSE
+  )
+  for (trace in list(character(), "Group")) {
+    results <- new.env(parent = emptyenv())
+    results$mmModel <- list(object = list(model = model))
+    options$plotSeparateLines <- trace
+    jaspMixedModels:::.mmPlot(results, data, options)
+    recipe <- results$plots$plotObject
+    expect_true(jaspGraphs::isJaspPlotRecipe(recipe))
+    expect_named(recipe$args$data, c("x", "y", "panel", if (length(trace)) "trace"))
+    restored <- unserialize(serialize(recipe, NULL))
+    expect_identical(restored, recipe)
+    seed <- .Random.seed
+    first <- ggplot2::ggplot_build(jaspGraphs::materializeJaspPlotRecipe(restored))
+    second <- ggplot2::ggplot_build(jaspGraphs::materializeJaspPlotRecipe(restored))
+    expect_identical(first$data, second$data)
+    expect_identical(.Random.seed, seed)
+  }
+})
+
 test_that("sampling diagnostic producers store plain, editable plot recipes", {
   withr::local_options(lifecycle_verbosity = "quiet")
   withr::local_seed(42)
