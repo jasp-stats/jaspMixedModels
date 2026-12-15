@@ -1,0 +1,58 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "aic": 769.2004105286675,
+      "bic": 828.4609301231667,
+      "devianceREML": 737.2004105286675,
+      "df": 16,
+      "loglik": -368.60020526433374
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The model was fitted using restricted maximum likelihood. Please note that models with different fixed effects cannot be compared when REML is used. To use ML, switch 'Test method' to 'Likelihood ratio tests'."
+    }
+  ],
+  "name": "fitSummary_modelSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "devianceREML",
+        "title": "Deviance (REML)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "loglik",
+        "title": "log Lik.",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "aic",
+        "title": "AIC",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "bic",
+        "title": "BIC",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit statistics"
+}

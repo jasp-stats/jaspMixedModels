@@ -1,0 +1,73 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "df": 10.732546556970187,
+      "estimate": -0.190335937888952,
+      "pval": 0.11089263134337068,
+      "se": 0.10955506682193986,
+      "stat": -1.7373540394832265,
+      "term": "Intercept"
+    },
+    {
+      "df": 7.333909170662139,
+      "estimate": -0.2313702355364688,
+      "pval": 0.08244003920928109,
+      "se": 0.11507634952150635,
+      "stat": -2.010580249534493,
+      "term": "facGender (1)"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with sum contrast coding. Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+    }
+  ],
+  "name": "FEsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "term",
+        "title": "Term",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "t",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fixed Effects Estimates"
+}

@@ -1,0 +1,86 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Variable1": "1",
+      "Variable2": "1",
+      "lowerCI": -0.17741825709519246,
+      "mean": 0.1502917649341234,
+      "upperCI": 0.4780017869634393
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "1",
+      "lowerCI": 0.05173684575655807,
+      "mean": 0.3254193046609027,
+      "upperCI": 0.5991017635652474
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "2",
+      "lowerCI": 0.022541756502557908,
+      "mean": 0.34909531851229586,
+      "upperCI": 0.6756488805220338
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "2",
+      "lowerCI": 0.11514285742149644,
+      "mean": 0.390440750717584,
+      "upperCI": 0.6657386440136716
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "3",
+      "lowerCI": -0.21923156153043552,
+      "mean": 0.10816813473772488,
+      "upperCI": 0.43556783100588525
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "3",
+      "lowerCI": -0.08604287291844145,
+      "mean": 0.18876609192634894,
+      "upperCI": 0.4635750567711393
+    }
+  ],
+  "footnotes": [],
+  "name": "EstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable1",
+        "title": "Variable1",
+        "type": "string"
+      },
+      {
+        "name": "Variable2",
+        "title": "Variable2",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Means and Confidence Intervals"
+}

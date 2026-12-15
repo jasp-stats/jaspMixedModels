@@ -1,0 +1,59 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "estimate": -0.4217061734254208,
+      "facGender": "f",
+      "lowerCI": -0.704496259899192,
+      "se": 0.14428330760380464,
+      "upperCI": -0.13891608695164964
+    },
+    {
+      "estimate": 0.04103429764751679,
+      "facGender": "m",
+      "lowerCI": -0.2965810046370536,
+      "se": 0.1722558704892727,
+      "upperCI": 0.37864959993208713
+    }
+  ],
+  "footnotes": [],
+  "name": "EMMsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "facGender",
+        "title": "facGender",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Marginal Means"
+}

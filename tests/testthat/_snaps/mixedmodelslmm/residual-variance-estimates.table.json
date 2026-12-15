@@ -1,0 +1,30 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "std": 0.7698916895951464,
+      "var": 0.5927332137076693
+    }
+  ],
+  "footnotes": [],
+  "name": "REsummary_RES1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "sf:4;dp:3",
+        "name": "std",
+        "title": "Std. Deviation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "var",
+        "title": "Variance",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Residual Variance Estimates"
+}

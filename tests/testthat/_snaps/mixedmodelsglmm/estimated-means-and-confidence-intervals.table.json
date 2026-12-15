@@ -1,0 +1,51 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Variable1": "1",
+      "lowerCI": 0.3617993924841404,
+      "mean": 0.4807572150205294,
+      "upperCI": 0.6019374592673885
+    },
+    {
+      "Variable1": "2",
+      "lowerCI": 0.423528775139103,
+      "mean": 0.5386798278562995,
+      "upperCI": 0.6498459413218732
+    }
+  ],
+  "footnotes": [],
+  "name": "EstimatesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable1",
+        "title": "Variable1",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Means and Confidence Intervals"
+}

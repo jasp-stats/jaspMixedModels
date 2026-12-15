@@ -1,0 +1,29 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Variable0": 10,
+      "observations": 300
+    }
+  ],
+  "footnotes": [],
+  "name": "fitSummary_fitSizes",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "observations",
+        "title": "Observations",
+        "type": "integer"
+      },
+      {
+        "name": "Variable0",
+        "overTitle": "Levels of RE grouping factors",
+        "title": "Variable0",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Sample sizes"
+}

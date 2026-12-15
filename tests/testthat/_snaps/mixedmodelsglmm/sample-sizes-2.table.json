@@ -1,0 +1,29 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "facFive": 5,
+      "observations": 100
+    }
+  ],
+  "footnotes": [],
+  "name": "fitSummary_fitSizes",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "observations",
+        "title": "Observations",
+        "type": "integer"
+      },
+      {
+        "name": "facFive",
+        "overTitle": "Levels of RE grouping factors",
+        "title": "facFive",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Sample sizes"
+}

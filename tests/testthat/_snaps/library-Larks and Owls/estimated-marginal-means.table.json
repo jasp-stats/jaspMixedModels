@@ -1,0 +1,117 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Chronotype": "Morning",
+      "TimeOfDay": "Morning",
+      "estimate": 14.049086617962416,
+      "lowerCI": 11.462537294599777,
+      "number": 1,
+      "se": 1.4585032895383676,
+      "upperCI": 17.219297065406163
+    },
+    {
+      "Chronotype": "Intermediate",
+      "TimeOfDay": "Morning",
+      "estimate": 17.85596298870794,
+      "lowerCI": 15.781324834350126,
+      "number": 2,
+      "se": 1.125221881953366,
+      "upperCI": 20.203336386570072
+    },
+    {
+      "Chronotype": "Evening",
+      "TimeOfDay": "Morning",
+      "estimate": 23.013083490493493,
+      "lowerCI": 20.2441283654381,
+      "number": 3,
+      "se": 1.5052489593616565,
+      "upperCI": 26.160771270576905
+    },
+    {
+      "Chronotype": "Morning",
+      "TimeOfDay": "Evening",
+      "estimate": 19.699151159755083,
+      "lowerCI": 16.19754067017295,
+      "number": 4,
+      "se": 1.9670981639266985,
+      "upperCI": 23.957745457584743
+    },
+    {
+      "Chronotype": "Intermediate",
+      "TimeOfDay": "Evening",
+      "estimate": 17.397279046759312,
+      "lowerCI": 15.341885651386432,
+      "number": 5,
+      "se": 1.1159947578424017,
+      "upperCI": 19.728038984794477
+    },
+    {
+      "Chronotype": "Evening",
+      "TimeOfDay": "Evening",
+      "estimate": 19.888713606614303,
+      "lowerCI": 17.531214350025344,
+      "number": 6,
+      "se": 1.2803031079990341,
+      "upperCI": 22.563236124333454
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Results are on the response scale."
+    }
+  ],
+  "name": "EMMsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "number",
+        "title": "Row",
+        "type": "integer"
+      },
+      {
+        "name": "Chronotype",
+        "title": "Chronotype",
+        "type": "string"
+      },
+      {
+        "name": "TimeOfDay",
+        "title": "TimeOfDay",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Marginal Means"
+}

@@ -1,0 +1,109 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Variable1": "1",
+      "Variable2": "1",
+      "lowerCI": -2.0398762752115385,
+      "number": 1,
+      "se": 0.2810196003760269,
+      "slope": -1.4890879795246874,
+      "upperCI": -0.9382996838378361
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "2",
+      "lowerCI": -2.2290309469244223,
+      "number": 2,
+      "se": 0.29086867174542785,
+      "slope": -1.6589388260723807,
+      "upperCI": -1.0888467052203392
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "3",
+      "lowerCI": -2.4341533486844327,
+      "number": 3,
+      "se": 0.28720033586281923,
+      "slope": -1.8712510340454998,
+      "upperCI": -1.3083487194065668
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "1",
+      "lowerCI": -2.1915807580486852,
+      "number": 4,
+      "se": 0.282147169524912,
+      "slope": -1.6385824674399407,
+      "upperCI": -1.0855841768311962
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "2",
+      "lowerCI": -2.608266162168464,
+      "number": 5,
+      "se": 0.2930113616115955,
+      "slope": -2.0339744463486946,
+      "upperCI": -1.4596827305289253
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "3",
+      "lowerCI": -2.5297212340985844,
+      "number": 6,
+      "se": 0.2781987504502397,
+      "slope": -1.9844617026720688,
+      "upperCI": -1.4392021712455532
+    }
+  ],
+  "footnotes": [],
+  "name": "trendsSummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "number",
+        "title": "Row",
+        "type": "integer"
+      },
+      {
+        "name": "Variable2",
+        "title": "Variable2",
+        "type": "string"
+      },
+      {
+        "name": "Variable1",
+        "title": "Variable1",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "slope",
+        "title": "Variable7 (slope)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Trends"
+}

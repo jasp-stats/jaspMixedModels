@@ -1,0 +1,154 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "contNormal": -1.3635876937444102,
+      "estimate": 0.14924402937827588,
+      "facGender": "f",
+      "lowerCI": -0.35794891986997424,
+      "number": 1,
+      "pval": 0.5641224854366893,
+      "se": 0.2587766679637603,
+      "stat": 0.576729078987818,
+      "upperCI": 0.656436978626526
+    },
+    {
+      "contNormal": -0.18874858754,
+      "estimate": -0.10263161703789402,
+      "facGender": "f",
+      "lowerCI": -0.46563231798541416,
+      "number": 2,
+      "pval": 0.5794810299098432,
+      "se": 0.1852078424965068,
+      "stat": -0.5541429329043113,
+      "upperCI": 0.2603690839096261
+    },
+    {
+      "contNormal": 0.9860905186644103,
+      "estimate": -0.3545072634540639,
+      "facGender": "f",
+      "lowerCI": -1.0148920308925056,
+      "number": 3,
+      "pval": 0.2927323776507322,
+      "se": 0.33693719509515097,
+      "stat": -1.0521464196137538,
+      "upperCI": 0.30587750398437763
+    },
+    {
+      "contNormal": -1.3635876937444102,
+      "estimate": -0.4079897347470615,
+      "facGender": "m",
+      "lowerCI": -0.9797306824847347,
+      "number": 4,
+      "pval": 0.16192861242061113,
+      "se": 0.2917099254106162,
+      "stat": -1.398614511222982,
+      "upperCI": 0.16375121299061163
+    },
+    {
+      "contNormal": -0.18874858754,
+      "estimate": -0.36688467384882273,
+      "facGender": "m",
+      "lowerCI": -0.7308419272826323,
+      "number": 5,
+      "pval": 0.048185526253401466,
+      "se": 0.18569588844726642,
+      "stat": -1.9757285792195123,
+      "upperCI": -0.002927420415013149
+    },
+    {
+      "contNormal": 0.9860905186644103,
+      "estimate": -0.325779612950584,
+      "facGender": "m",
+      "lowerCI": -0.7871155398411382,
+      "number": 6,
+      "pval": 0.16634027912606192,
+      "se": 0.23537979806236914,
+      "stat": -1.3840593612212269,
+      "upperCI": 0.1355563139399702
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Results are not on the response scale and might be misleading."
+    },
+    {
+      "cols": [
+        "pval"
+      ],
+      "myOrder": 26,
+      "rows": null,
+      "symbol": "†",
+      "text": "P-values correspond to test of null hypothesis against 0."
+    }
+  ],
+  "name": "EMMsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "number",
+        "title": "Row",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "contNormal",
+        "title": "contNormal",
+        "type": "number"
+      },
+      {
+        "name": "facGender",
+        "title": "facGender",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        ".footnotes": [
+          1
+        ],
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Marginal Means"
+}

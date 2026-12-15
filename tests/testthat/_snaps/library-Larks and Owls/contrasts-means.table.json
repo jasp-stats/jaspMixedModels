@@ -1,0 +1,153 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "contrast": "Contrast 1",
+      "df": "∞",
+      "estimate": 5.650064541792666,
+      "lowerCI": 3.077793141576483,
+      "pval": 1.668993573645812e-05,
+      "se": 1.312407483252719,
+      "stat": 4.305114542466138,
+      "upperCI": 8.222335942008849
+    },
+    {
+      "contrast": "Contrast 2",
+      "df": "∞",
+      "estimate": -0.45868394194862816,
+      "lowerCI": -2.032530740478541,
+      "pval": 0.5678542958668426,
+      "se": 0.8029978157477463,
+      "stat": -0.5712144329078961,
+      "upperCI": 1.1151628565812846
+    },
+    {
+      "contrast": "Contrast 3",
+      "df": "∞",
+      "estimate": -3.12436988387919,
+      "lowerCI": -5.090780042311673,
+      "pval": 0.0018448958987400904,
+      "se": 1.0032889246655938,
+      "stat": -3.114127752302831,
+      "upperCI": -1.157959725446707
+    },
+    {
+      "contrast": "Contrast 4",
+      "df": "∞",
+      "estimate": 7.648555061640543,
+      "lowerCI": 1.08508793343161,
+      "pval": 0.022372126100196548,
+      "se": 3.3487692528948116,
+      "stat": 2.283989873303102,
+      "upperCI": 14.212022189849478
+    },
+    {
+      "contrast": "Contrast 5",
+      "df": "∞",
+      "estimate": 9.153559319390297,
+      "lowerCI": 1.013485838691171,
+      "pval": 0.02752499513177053,
+      "se": 4.153175030208202,
+      "stat": 2.2039907426996694,
+      "upperCI": 17.293632800089423
+    },
+    {
+      "contrast": "Contrast 6",
+      "df": "∞",
+      "estimate": -6.108748483741294,
+      "lowerCI": -9.089548969451128,
+      "pval": 5.902333753189481e-05,
+      "se": 1.5208445202167018,
+      "stat": -4.016681786032192,
+      "upperCI": -3.1279479980314613
+    },
+    {
+      "contrast": "Contrast 7",
+      "df": "∞",
+      "estimate": -8.774434425671856,
+      "lowerCI": -11.955239511908145,
+      "pval": 6.420593004705433e-08,
+      "se": 1.6228895588521395,
+      "stat": -5.406673779993978,
+      "upperCI": -5.593629339435568
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Results are on the response scale."
+    },
+    {
+      "cols": [
+        "pval"
+      ],
+      "myOrder": 23,
+      "rows": null,
+      "symbol": "†",
+      "text": "P-values are not adjusted."
+    }
+  ],
+  "name": "contrastsMeans",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "contrast",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        ".footnotes": [
+          1
+        ],
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "contrasts"
+}

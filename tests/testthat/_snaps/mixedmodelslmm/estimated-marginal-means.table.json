@@ -1,0 +1,302 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Variable1": "1",
+      "Variable2": "1",
+      "Variable7": 0.13434655680276109,
+      "estimate": 0.7361550062018618,
+      "lowerCI": 0.34239342370163217,
+      "number": 1,
+      "pval": 0.00024807321055528937,
+      "se": 0.20090245821156452,
+      "stat": 3.664240909519576,
+      "upperCI": 1.1299165887020914
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "1",
+      "Variable7": 0.13434655680276109,
+      "estimate": 0.9700993025246128,
+      "lowerCI": 0.6353422061740572,
+      "number": 2,
+      "pval": 1.348374037642648e-08,
+      "se": 0.17079757535907647,
+      "stat": 5.679818934695786,
+      "upperCI": 1.3048563988751685
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "2",
+      "Variable7": 0.13434655680276109,
+      "estimate": 1.0017842738135756,
+      "lowerCI": 0.6168714750695432,
+      "number": 3,
+      "pval": 3.37766585957781e-07,
+      "se": 0.19638768966173645,
+      "stat": 5.101054325447162,
+      "upperCI": 1.386697072557608
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "2",
+      "Variable7": 0.13434655680276109,
+      "estimate": 1.1906828305535684,
+      "lowerCI": 0.864944840125712,
+      "number": 4,
+      "pval": 7.816613625623185e-13,
+      "se": 0.16619590614788649,
+      "stat": 7.164333094306549,
+      "upperCI": 1.5164208209814247
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "3",
+      "Variable7": 0.13434655680276109,
+      "estimate": 0.8443887013569238,
+      "lowerCI": 0.45041281404841566,
+      "number": 5,
+      "pval": 2.661001372603253e-05,
+      "se": 0.20101179940863187,
+      "stat": 4.200692217278186,
+      "upperCI": 1.238364588665432
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "3",
+      "Variable7": 0.13434655680276109,
+      "estimate": 0.9695279953769825,
+      "lowerCI": 0.6472530286191227,
+      "number": 6,
+      "pval": 3.7167251661500893e-09,
+      "se": 0.16442902486980565,
+      "stat": 5.896331235587218,
+      "upperCI": 1.2918029621348424
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "1",
+      "Variable7": 0.5277841839433334,
+      "estimate": 0.1502917649341234,
+      "lowerCI": -0.15732757740492262,
+      "number": 7,
+      "pval": 0.33828062857611035,
+      "se": 0.15695152807169327,
+      "stat": 0.9575680261327066,
+      "upperCI": 0.4579111072731694
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "1",
+      "Variable7": 0.5277841839433334,
+      "estimate": 0.3254193046609027,
+      "lowerCI": 0.06363465622381786,
+      "number": 8,
+      "pval": 0.014834583894084387,
+      "se": 0.13356605044889028,
+      "stat": 2.436392358441609,
+      "upperCI": 0.5872039530979876
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "2",
+      "Variable7": 0.5277841839433334,
+      "estimate": 0.34909531851229586,
+      "lowerCI": 0.0429110530350465,
+      "number": 9,
+      "pval": 0.025440425117509144,
+      "se": 0.1562193325450834,
+      "stat": 2.234648636791162,
+      "upperCI": 0.6552795839895452
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "2",
+      "Variable7": 0.5277841839433334,
+      "estimate": 0.390440750717584,
+      "lowerCI": 0.12686345370524105,
+      "number": 10,
+      "pval": 0.003692265953484323,
+      "se": 0.13448068387552378,
+      "stat": 2.9033221684013637,
+      "upperCI": 0.6540180477299269
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "3",
+      "Variable7": 0.5277841839433334,
+      "estimate": 0.10816813473772488,
+      "lowerCI": -0.19903598174449535,
+      "number": 11,
+      "pval": 0.49012293631429393,
+      "se": 0.15673967425187768,
+      "stat": 0.6901133057345822,
+      "upperCI": 0.41537225121994514
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "3",
+      "Variable7": 0.5277841839433334,
+      "estimate": 0.18876609192634894,
+      "lowerCI": -0.0741969072013631,
+      "number": 12,
+      "pval": 0.15944339970910934,
+      "se": 0.13416726082822475,
+      "stat": 1.4069460072530469,
+      "upperCI": 0.451729091054061
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "1",
+      "Variable7": 0.9212218110839057,
+      "estimate": -0.43557147633361476,
+      "lowerCI": -0.7935234897648538,
+      "number": 13,
+      "pval": 0.017080566984195876,
+      "se": 0.18263193418589263,
+      "stat": -2.384968862511562,
+      "upperCI": -0.07761946290237581
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "1",
+      "Variable7": 0.9212218110839057,
+      "estimate": -0.3192606932028073,
+      "lowerCI": -0.6651996940924303,
+      "number": 14,
+      "pval": 0.07047983608817834,
+      "se": 0.1765027335289555,
+      "stat": -1.8088144405448099,
+      "upperCI": 0.026678307686815672
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "2",
+      "Variable7": 0.9212218110839057,
+      "estimate": -0.3035936367889838,
+      "lowerCI": -0.6777017234001593,
+      "number": 15,
+      "pval": 0.11171390853593298,
+      "se": 0.19087498013335574,
+      "stat": -1.5905365730850458,
+      "upperCI": 0.07051444982219168
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "2",
+      "Variable7": 0.9212218110839057,
+      "estimate": -0.4098013291184003,
+      "lowerCI": -0.7771509103751741,
+      "number": 16,
+      "pval": 0.028781832686140776,
+      "se": 0.1874266997528427,
+      "stat": -2.1864618523337405,
+      "upperCI": -0.04245174786162642
+    },
+    {
+      "Variable1": "1",
+      "Variable2": "3",
+      "Variable7": 0.9212218110839057,
+      "estimate": -0.6280524318814739,
+      "lowerCI": -0.9908567308396747,
+      "number": 17,
+      "pval": 0.0006915587716604895,
+      "se": 0.18510763555858936,
+      "stat": -3.3929039717148015,
+      "upperCI": -0.26524813292327293
+    },
+    {
+      "Variable1": "2",
+      "Variable2": "3",
+      "Variable7": 0.9212218110839057,
+      "estimate": -0.5919958115242845,
+      "lowerCI": -0.9476366467092207,
+      "number": 18,
+      "pval": 0.0011042075874954337,
+      "se": 0.18145273994327743,
+      "stat": -3.2625344302287407,
+      "upperCI": -0.23635497633934832
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": [
+        "pval"
+      ],
+      "myOrder": 29,
+      "rows": null,
+      "symbol": "†",
+      "text": "P-values correspond to test of null hypothesis against 0."
+    }
+  ],
+  "name": "EMMsummary",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "number",
+        "title": "Row",
+        "type": "integer"
+      },
+      {
+        "name": "Variable1",
+        "title": "Variable1",
+        "type": "string"
+      },
+      {
+        "name": "Variable2",
+        "title": "Variable2",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Variable7",
+        "title": "Variable7",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerCI",
+        "overTitle": "95% CI",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperCI",
+        "overTitle": "95% CI",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "stat",
+        "title": "z",
+        "type": "number"
+      },
+      {
+        ".footnotes": [
+          0
+        ],
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "pvalue"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Estimated Marginal Means"
+}

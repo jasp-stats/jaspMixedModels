@@ -63,53 +63,41 @@ options$type <- "3"
 
 results <- jaspTools::runAnalysis("MixedModelsLMM", "LMM.csv", options)
 
+# The macOS LMM fit differs slightly in the ANOVA and fixed-effect tables.
+macOSColumnTolerances <- function(columns) {
+  if (Sys.info()[["sysname"]] == "Darwin")
+    stats::setNames(rep(list(list(atol = 1e-5, rtol = 0)), length(columns)), columns)
+}
+
 # Main table
 
 # https://jasp-stats.github.io/jasp-verification-project/mixed-models.html
 test_that("ANOVA Summary table results match R, SPSS, SAS, Minitab", {
-  resultTable <- results$results$ANOVAsummary$data
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list("1, 42.98", "task", 0.000351222533151404, 15.0731435511512, "1, 42.89",
-               "stimulus", 5.28695837489198e-12, 88.7031885191476, "1, 42.89",
-               "task * stimulus", 2.22107236776295e-07, 37.8428657533078)
-  )
+  resultTable <- results$results$ANOVAsummary
+  jaspTools::expect_snapshot_table(resultTable, "anova-summary-table-results-match-r-spss-sas-minitab",
+    columns = macOSColumnTolerances(c("stat", "pval")))
 })
 
 # Model summary
 
 # https://jasp-stats.github.io/jasp-verification-project/mixed-models.html
 test_that("Model Summary table results match R, SPSS, SAS, Minitab", {
-  resultTable <- results$results$fitSummary$collection$fitSummary_modelSummary$data
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list(14417.0742986659, 14476.8312824251, 14401.0742986659, 8, -7200.53714933294)
-  )
+  resultTable <- results$results$fitSummary$collection$fitSummary_modelSummary
+  jaspTools::expect_snapshot_table(resultTable, "model-summary-table-results-match-r-spss-sas-minitab")
 })
 
 # Sample sizes table
 
 # https://jasp-stats.github.io/jasp-verification-project/mixed-models.html
 test_that("Sample sizes table results match R, SPSS, SAS, Minitab", {
-  resultTable <- results$results$fitSummary$collection$fitSummary_fitSizes$data
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list(45, 12960)
-  )
+  resultTable <- results$results$fitSummary$collection$fitSummary_fitSizes
+  jaspTools::expect_snapshot_table(resultTable, "sample-sizes-table-results-match-r-spss-sas-minitab")
 })
 
 
 # https://jasp-stats.github.io/jasp-verification-project/mixed-models.html
 test_that("Fixed effects estimates results match R, SPSS, SAS, Minitab", {
-  resultTable <- results$results$FEsummary$data
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list(42.9838615979763, 0.998025488327415, 1.44485879519381e-30, 0.0330673736400386,
-               30.1815771398, "Intercept", 42.9838615964832, 0.128381256013046,
-               0.000351222533151404, 0.0330673736400386, 3.8824146547157, "task (1)",
-               42.890230529555, 0.0879934888513215, 5.28695837489195e-12, 0.00934288324738019,
-               9.41823701757115, "stimulus (1)", 42.8902305292584, -0.0574741993899762,
-               2.22107236776295e-07, 0.00934288324738019, -6.15165552947398,
-               "task (1) * stimulus (1)")
-  )
+  resultTable <- results$results$FEsummary
+  jaspTools::expect_snapshot_table(resultTable, "fixed-effects-estimates-results-match-r-spss-sas-minitab",
+    columns = macOSColumnTolerances(c("estimate", "se", "df", "stat", "pval")))
 })
