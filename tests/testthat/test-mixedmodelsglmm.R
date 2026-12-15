@@ -3,8 +3,7 @@ context("Generalized Linear Mixed Models")
 
 ### bernoulli + logit, default, all selected output using LRT testMethod
 {
-  skip_on_os("mac")   # problems with precision outside of windows
-  skip_on_os("linux") # problems with precision outside of windows
+  skip_on_os("mac") # existing precision differences on macOS
   options <- jaspTools::analysisOptions("MixedModelsGLMM")
   options$contrasts <- list(list(isContrast = FALSE, levels = c("1", "2", "3", "4",
                                                                 "5", "6"), name = "cA", values = c("1", "2", "1", "2", "1", "2"

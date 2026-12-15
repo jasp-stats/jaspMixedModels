@@ -4,26 +4,26 @@
     {
       "df": 1,
       "effect": "Sleep",
-      "pval": 0.00023802759289931542,
-      "stat": 13.504219770416512
+      "pval": 0.00023802824905932874,
+      "stat": 13.504214597470991
     },
     {
       "df": 2,
       "effect": "Chronotype",
-      "pval": 0.028758135139384387,
-      "stat": 7.097669180789808
+      "pval": 0.028757932883085712,
+      "stat": 7.097683246862516
     },
     {
       "df": 1,
       "effect": "TimeOfDay",
-      "pval": 0.10182175575331988,
-      "stat": 2.6767748045713233
+      "pval": 0.1018219260565992,
+      "stat": 2.6767721415617416
     },
     {
       "df": 2,
       "effect": "Chronotype ✻ TimeOfDay",
-      "pval": 8.151691115516085e-08,
-      "stat": 32.64491067877634
+      "pval": 8.151689440896177e-08,
+      "stat": 32.6449110896408
     }
   ],
   "footnotes": [
@@ -40,13 +40,6 @@
       "rows": null,
       "symbol": "<em>Note.<\/em>",
       "text": "Model terms tested with likelihood ratio tests method."
-    },
-    {
-      "cols": null,
-      "myOrder": 0,
-      "rows": null,
-      "symbol": "Warning:",
-      "text": "Numerical problems with the maximum-likelihood estimate (e.g., gradients too large). This may indicate that the specified random effects parameters (random intercepts and random slopes) cannot be estimated from the available data. Consider carefully reducing the random effects structure, but be aware this may induce unknown risks of anti-conservative results (i.e., p-values might be lower than nominal)."
     },
     {
       "cols": null,

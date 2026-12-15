@@ -4,56 +4,56 @@
     {
       "Chronotype": "Morning",
       "TimeOfDay": "Morning",
-      "estimate": 14.050997500852839,
-      "lowerCI": 11.467944328173996,
+      "estimate": 14.049086617962416,
+      "lowerCI": 11.462537294599777,
       "number": 1,
-      "se": 1.4562957714521396,
-      "upperCI": 17.215860586620842
+      "se": 1.4585032895383676,
+      "upperCI": 17.219297065406163
     },
     {
       "Chronotype": "Intermediate",
       "TimeOfDay": "Morning",
-      "estimate": 17.856181872979942,
-      "lowerCI": 15.784330303939601,
+      "estimate": 17.85596298870794,
+      "lowerCI": 15.781324834350126,
       "number": 2,
-      "se": 1.1236124792845024,
-      "upperCI": 20.199984727977817
+      "se": 1.125221881953366,
+      "upperCI": 20.203336386570072
     },
     {
       "Chronotype": "Evening",
       "TimeOfDay": "Morning",
-      "estimate": 23.012256224918968,
-      "lowerCI": 20.246380611259433,
+      "estimate": 23.013083490493493,
+      "lowerCI": 20.2441283654381,
       "number": 3,
-      "se": 1.5034665929069333,
-      "upperCI": 26.155980504822686
+      "se": 1.5052489593616565,
+      "upperCI": 26.160771270576905
     },
     {
       "Chronotype": "Morning",
       "TimeOfDay": "Evening",
-      "estimate": 19.701160954395828,
-      "lowerCI": 16.203550666486915,
+      "estimate": 19.699151159755083,
+      "lowerCI": 16.19754067017295,
       "number": 4,
-      "se": 1.964595367667046,
-      "upperCI": 23.95374636953953
+      "se": 1.9670981639266985,
+      "upperCI": 23.957745457584743
     },
     {
       "Chronotype": "Intermediate",
       "TimeOfDay": "Evening",
-      "estimate": 17.397644947510027,
-      "lowerCI": 15.345135881879914,
+      "estimate": 17.397279046759312,
+      "lowerCI": 15.341885651386432,
       "number": 5,
-      "se": 1.1143245988539838,
-      "upperCI": 19.7246900939492
+      "se": 1.1159947578424017,
+      "upperCI": 19.728038984794477
     },
     {
       "Chronotype": "Evening",
       "TimeOfDay": "Evening",
-      "estimate": 19.888093829674997,
-      "lowerCI": 17.532991225440984,
+      "estimate": 19.888713606614303,
+      "lowerCI": 17.531214350025344,
       "number": 6,
-      "se": 1.2789185831321657,
-      "upperCI": 22.559543382649945
+      "se": 1.2803031079990341,
+      "upperCI": 22.563236124333454
     }
   ],
   "footnotes": [
