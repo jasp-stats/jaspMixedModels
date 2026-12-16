@@ -3,18 +3,10 @@ context("Library: Larks and Owls")
 # This test file was auto-generated from a JASP example file.
 # The JASP file is stored in inst/examples/.
 
-libraryExamplePath <- function(filename) {
-  path <- testthat::test_path("..", "..", "inst", "examples", filename)
-  if (file.exists(path))
-    return(path)
-
-  system.file("examples", filename, package = "jaspMixedModels", mustWork = TRUE)
-}
-
 test_that("MixedModelsGLMM results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- libraryExamplePath("Larks and Owls.jasp")
+  jaspFile <- jaspTools::examplePath("Larks and Owls.jasp", source = "library")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspMixedModels::MixedModelsGLMM(
           data = NULL,
