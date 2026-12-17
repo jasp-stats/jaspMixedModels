@@ -3299,8 +3299,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "jasp-stats",
       "RemoteRepo": "jaspTools",
-      "RemoteRef": "54ad87495e11c5de824c4f911401ab53df2f9ef2",
-      "RemoteSha": "54ad87495e11c5de824c4f911401ab53df2f9ef2"
+      "RemoteRef": "af83d9856732bbeb621b9623b4604d704d5d85d1",
+      "RemoteSha": "af83d9856732bbeb621b9623b4604d704d5d85d1"
     },
     "jquerylib": {
       "Package": "jquerylib",

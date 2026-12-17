@@ -3,18 +3,10 @@ context("Library: Larks and Owls")
 # This test file was auto-generated from a JASP example file.
 # The JASP file is stored in inst/examples/.
 
-libraryExamplePath <- function(filename) {
-  path <- testthat::test_path("..", "..", "inst", "examples", filename)
-  if (file.exists(path))
-    return(path)
-
-  system.file("examples", filename, package = "jaspMixedModels", mustWork = TRUE)
-}
-
 test_that("MixedModelsGLMM results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- libraryExamplePath("Larks and Owls.jasp")
+  jaspFile <- jaspTools::examplePath("Larks and Owls.jasp", source = "library")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspMixedModels::MixedModelsGLMM(
           data = NULL,
@@ -47,7 +39,7 @@ test_that("MixedModelsGLMM results match", {
   snapshotTableNode <- results[["results"]][["contrastsMeans"]]
   table <- snapshotTableNode[["data"]]
   jaspTools::expect_snapshot_table(snapshotTableNode, "contrasts-means",
-    columns = list(se = list(rtol = 1e-6), stat = list(rtol = 1e-6), pval = list(rtol = 5e-6),
+    columns = list(estimate = list(rtol = 2e-8), se = list(rtol = 1e-6), stat = list(rtol = 1e-6), pval = list(rtol = 5e-6),
                    lowerCI = list(atol = 5e-6), upperCI = list(atol = 5e-6)))
 
   plotName <- results[["results"]][["plots"]][["data"]]

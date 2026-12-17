@@ -510,7 +510,11 @@ context("Linear Mixed Models")
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     snapshotTableNode <- results[["results"]][["EMMsummary"]]
     table <- snapshotTableNode[["data"]]
-    jaspTools::expect_snapshot_table(snapshotTableNode, "estimated-marginal-means-2")
+    # The second p-value changes by 4.7e-13 on Ubuntu, along with its VS-MPR.
+    for (row in table)
+      expect_equal(row$pval, 2 * stats::pt(-abs(row$stat), df = row$df), tolerance = 1e-10)
+    jaspTools::expect_snapshot_table(snapshotTableNode, "estimated-marginal-means-2",
+      columns = list(pval = list(rtol = 3e-8), vovkSellke = list(rtol = 3e-8)))
   })
 
   test_that("Fixed Effects Estimates table results match", {
@@ -655,7 +659,13 @@ context("Linear Mixed Models")
 
   test_that("ANOVA Summary table results match", {
     table <- results[["results"]][["ANOVAsummary"]]
-    jaspTools::expect_snapshot_table(table, "anova-summary-3")
+    # This singular fit shifts the likelihood ratio by 7.9e-5 on macOS.
+    # Check its tail probability independently of the snapshot tolerances.
+    row <- table[["data"]][[1L]]
+    expect_equal(row[["pval"]], stats::pchisq(row[["stat"]], df = row[["df"]], lower.tail = FALSE),
+                 tolerance = 1e-10)
+    jaspTools::expect_snapshot_table(table, "anova-summary-3",
+      columns = list(stat = list(rtol = 4e-5), pval = list(rtol = 7e-5)))
   })
 
   test_that("Estimated Marginal Means table results match", {
