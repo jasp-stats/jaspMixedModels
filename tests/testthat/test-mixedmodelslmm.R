@@ -510,7 +510,11 @@ context("Linear Mixed Models")
     skip_on_os("mac") # singular fit (5 groups, 4 uncorrelated slopes): the optimizer converges elsewhere on macOS
     snapshotTableNode <- results[["results"]][["EMMsummary"]]
     table <- snapshotTableNode[["data"]]
-    jaspTools::expect_snapshot_table(snapshotTableNode, "estimated-marginal-means-2")
+    # The second p-value changes by 4.7e-13 on Ubuntu, along with its VS-MPR.
+    for (row in table)
+      expect_equal(row$pval, 2 * stats::pt(-abs(row$stat), df = row$df), tolerance = 1e-10)
+    jaspTools::expect_snapshot_table(snapshotTableNode, "estimated-marginal-means-2",
+      columns = list(pval = list(rtol = 3e-8), vovkSellke = list(rtol = 3e-8)))
   })
 
   test_that("Fixed Effects Estimates table results match", {

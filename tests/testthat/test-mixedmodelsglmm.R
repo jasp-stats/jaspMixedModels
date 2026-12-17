@@ -298,24 +298,43 @@ context("Generalized Linear Mixed Models")
   results <-  jaspTools::runAnalysis("MixedModelsGLMM", dataset, options)
 
 
+  # In this logit fit, Ubuntu's SEs differ by up to 1.3e-6 relative.
+  # Check the Wald statistics and tail probabilities independently.
+  checkLogitWald <- function(table, estimate, adjust = "none") {
+    values <- function(key) vapply(table[["data"]], "[[", numeric(1L), key)
+    z <- values(estimate) / values("se")
+    expect_equal(values("stat"), z, tolerance = 1e-10)
+    p <- stats::p.adjust(2 * stats::pnorm(-abs(z)), method = adjust)
+    expect_equal(values("pval") / p, rep(1, length(p)), tolerance = 1e-10)
+  }
+
   test_that("ANOVA Summary table results match", {
     table <- results[["results"]][["ANOVAsummary"]]
-    jaspTools::expect_snapshot_table(table, "anova-summary")
+    # The near-zero likelihood ratio for Variable1 differs by 1.9e-9.
+    for (row in table[["data"]])
+      expect_equal(row$pval, stats::pchisq(row$stat, df = row$df, lower.tail = FALSE), tolerance = 1e-10)
+    jaspTools::expect_snapshot_table(table, "anova-summary",
+      columns = list(stat = list(atol = 4e-9), pval = list(rtol = 1e-7)))
   })
 
   test_that("Estimated Marginal Means table results match", {
     table <- results[["results"]][["EMMsummary"]]
-    jaspTools::expect_snapshot_table(table, "estimated-marginal-means")
+    jaspTools::expect_snapshot_table(table, "estimated-marginal-means",
+      columns = list(se = list(rtol = 1e-6), lowerCI = list(rtol = 4e-7), upperCI = list(rtol = 3e-7)))
   })
 
   test_that("Estimated Means and Confidence Intervals table results match", {
     table <- results[["results"]][["EstimatesTable"]]
-    jaspTools::expect_snapshot_table(table, "estimated-means-and-confidence-intervals")
+    jaspTools::expect_snapshot_table(table, "estimated-means-and-confidence-intervals",
+      columns = list(lowerCI = list(rtol = 2e-7), upperCI = list(rtol = 2e-7)))
   })
 
   test_that("Fixed Effects Estimates table results match", {
     table <- results[["results"]][["FEsummary"]]
-    jaspTools::expect_snapshot_table(table, "fixed-effects-estimates")
+    checkLogitWald(table, "estimate")
+    jaspTools::expect_snapshot_table(table, "fixed-effects-estimates",
+      columns = list(estimate = list(atol = 5e-9), se = list(rtol = 2e-6),
+                     stat = list(rtol = 3e-6), pval = list(rtol = 1.2e-5)))
   })
 
   test_that("Variable0: Correlation Estimates table results match", {
@@ -330,17 +349,24 @@ context("Generalized Linear Mixed Models")
 
   test_that("Variable0: Variance Estimates table results match", {
     table <- results[["results"]][["REsummary"]][["collection"]][["REsummary_VE1"]]
-    jaspTools::expect_snapshot_table(table, "variable0-variance-estimates")
+    jaspTools::expect_snapshot_table(table, "variable0-variance-estimates",
+      columns = list(std = list(rtol = 6e-8), var = list(rtol = 1e-7)))
   })
 
   test_that("Bernoulli logit marginal means contrasts results match", {
     table <- results[["results"]][["contrastsMeans"]]
-    jaspTools::expect_snapshot_table(table, "bernoulli-logit-marginal-means-contrasts")
+    checkLogitWald(table, "estimate", adjust = "holm")
+    jaspTools::expect_snapshot_table(table, "bernoulli-logit-marginal-means-contrasts",
+      columns = list(estimate = list(rtol = 3e-8), se = list(rtol = 2e-6), stat = list(rtol = 2e-6),
+                     lowerCI = list(rtol = 4e-6), upperCI = list(rtol = 2e-6), pval = list(rtol = 1e-5)))
   })
 
   test_that("Bernoulli logit trends contrasts results match", {
     table <- results[["results"]][["contrastsTrends"]]
-    jaspTools::expect_snapshot_table(table, "bernoulli-logit-trends-contrasts")
+    checkLogitWald(table, "estimate")
+    jaspTools::expect_snapshot_table(table, "bernoulli-logit-trends-contrasts",
+      columns = list(estimate = list(rtol = 2e-8), se = list(rtol = 1e-6), stat = list(rtol = 1e-6),
+                     lowerCI = list(rtol = 2e-6), upperCI = list(rtol = 1e-6), pval = list(rtol = 1e-6)))
   })
 
   test_that("Sample sizes table results match", {
@@ -361,7 +387,10 @@ context("Generalized Linear Mixed Models")
 
   test_that("Estimated Trends table results match", {
     table <- results[["results"]][["trendsSummary"]]
-    jaspTools::expect_snapshot_table(table, "estimated-trends")
+    checkLogitWald(table, "slope")
+    jaspTools::expect_snapshot_table(table, "estimated-trends",
+      columns = list(se = list(rtol = 6e-7), stat = list(rtol = 6e-7), lowerCI = list(rtol = 2e-7),
+                     upperCI = list(rtol = 8e-7), pval = list(rtol = 8e-6)))
   })
 }
 

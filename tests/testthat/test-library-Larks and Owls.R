@@ -39,7 +39,7 @@ test_that("MixedModelsGLMM results match", {
   snapshotTableNode <- results[["results"]][["contrastsMeans"]]
   table <- snapshotTableNode[["data"]]
   jaspTools::expect_snapshot_table(snapshotTableNode, "contrasts-means",
-    columns = list(se = list(rtol = 1e-6), stat = list(rtol = 1e-6), pval = list(rtol = 5e-6),
+    columns = list(estimate = list(rtol = 2e-8), se = list(rtol = 1e-6), stat = list(rtol = 1e-6), pval = list(rtol = 5e-6),
                    lowerCI = list(atol = 5e-6), upperCI = list(atol = 5e-6)))
 
   plotName <- results[["results"]][["plots"]][["data"]]
