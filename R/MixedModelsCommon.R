@@ -1195,7 +1195,7 @@
     backgroundArgs$color <- options$plotBackgroundColor
 
   # deal with type II SS
-  if (type %in% c("LMN", "GLMM")) {
+  if (type %in% c("LMM", "GLMM") && is.list(model)) {
     if (is.list(model$full_model))
       model <- model$full_model[[length(model$full_model)]]
     else
@@ -1382,7 +1382,7 @@
   if (type == "LMM")
     emmeans::emm_options(
       pbkrtest.limit = if (options$marginalMeansDfEstimated) Inf,
-      mmrTest.limit  = if (options$marginalMeansDfEstimated) Inf)
+      lmerTest.limit = if (options$marginalMeansDfEstimated) Inf)
 
   emm <- emmeans::emmeans(
     object  = model,
@@ -1544,12 +1544,12 @@
 }
 .mmTrends        <- function(jaspResults, dataset, options, type = "LMM") {
 
-  if (!is.null(jaspResults[["contrastsTrends"]]))
+  if (!is.null(jaspResults[["EMTresults"]]))
     return()
 
   model <- jaspResults[["mmModel"]]$object$model
 
-  if (type %in% c("LMN", "GLMM")) {
+  if (type %in% c("LMM", "GLMM") && is.list(model)) {
     # deal with type II SS
     if (is.list(model$full_model))
       model <- model$full_model[[length(model$full_model)]]
@@ -1571,7 +1571,7 @@
   if (type == "LMM")
     emmeans::emm_options(
       pbkrtest.limit = if (options$trendsDfEstimated) Inf,
-      mmrTest.limit  = if (options$trendsDfEstimated) Inf)
+      lmerTest.limit = if (options$trendsDfEstimated) Inf)
 
 
   # TODO: deal with the emtrends scoping problems
@@ -1896,14 +1896,18 @@
   }
 
   contrs <- list()
-  i      <- 0
   for (cont in selectedContrasts[sapply(selectedContrasts, function(x) x$isContrast)]) {
 
-    if (all(cont$values == 0))
+    parsed <- unname(vapply(cont$values, .mmParseContrastValue, numeric(1)))
+    if (anyNA(parsed) || any(!is.finite(parsed))) {
+      EMMCsummary$setError(gettextf("Invalid contrast weight in '%s'. Please enter numeric values or simple arithmetic expressions (e.g., 1/2).", cont$name))
+      return()
+    }
+
+    if (all(parsed == 0))
       next
 
-    i <- i + 1
-    contrs[[cont$name]] <- unname(sapply(cont$values, function(x) eval(parse(text = x))))
+    contrs[[cont$name]] <- parsed
 
   }
 
@@ -1988,8 +1992,6 @@
       if (options$vovkSellke)
         tempRow$vovkSellke <- VovkSellkeMPR(tempRow$pval)
 
-      EMMCsummary$addFootnote(.messagePvalAdjustment(selectedAdjustment), symbol = "\u2020", colNames = "pval")
-
     } else if (type %in% c("BLMM", "BGLMM")) {
 
       tempRow <- list(
@@ -2001,17 +2003,17 @@
 
     }
 
-
-    if (type %in% c("GLMM", "BGLMM") && what == "Means") {
-
-      if (!selectedResponse)
-        EMMCsummary$addFootnote(.mmMessageNotResponse())
-      else
-        EMMCsummary$addFootnote(.mmMessageResponse())
-
-    }
-
     EMMCsummary$addRows(tempRow)
+  }
+
+  if (type %in% c("LMM", "GLMM"))
+    EMMCsummary$addFootnote(.messagePvalAdjustment(selectedAdjustment), symbol = "\u2020", colNames = "pval")
+
+  if (type %in% c("GLMM", "BGLMM") && what == "Means") {
+    if (!selectedResponse)
+      EMMCsummary$addFootnote(.mmMessageNotResponse())
+    else
+      EMMCsummary$addFootnote(.mmMessageResponse())
   }
 
   return()
@@ -2442,25 +2444,8 @@
         ess_tail   = tempSummary$ess_tail[j]
       )
 
-      if (varName != "Intercept" && nrow(tempSummary) > 1) {
-
-        varName <- paste(unlist(strsplit(as.character(tempSummary$Variable[j]), ",")), collapse = jaspBase::interactionSymbol)
-        varName <- gsub(" ", "", varName, fixed = TRUE)
-
-        if (grepl(":", names(modelSummary)[i], fixed = TRUE)) {
-
-          for (n in unlist(strsplit(names(modelSummary)[i], ":"))) {
-            varName <- gsub(n, "", varName, fixed = TRUE)
-          }
-
-        } else {
-
-          varName <- gsub(names(modelSummary)[i], "", varName, fixed = TRUE)
-
-        }
-
-        tempRow$level <- varName
-      }
+      if (varName != "Intercept" && nrow(tempSummary) > 1)
+        tempRow$level <- .mmFormatStanovaLevel(tempSummary$Variable[j], names(modelSummary)[i])
 
       tempTable$addRows(tempRow)
     }
@@ -2622,6 +2607,74 @@
 }
 
 # helper functions
+.mmContrastEvalEnv <- list2env(
+  list(
+    "+" = base::`+`,
+    "-" = base::`-`,
+    "*" = base::`*`,
+    "/" = base::`/`,
+    "(" = base::`(`
+  ),
+  parent = emptyenv()
+)
+
+.mmParseContrastValue <- function(x) {
+  if (is.numeric(x) && length(x) == 1L)
+    return(as.numeric(x))
+  x <- trimws(as.character(x))
+  if (length(x) != 1L || is.na(x) || !nzchar(x) || !grepl("^[0-9eE.+\\-*/()\\s]+$", x, perl = TRUE))
+    return(NA_real_)
+  expr <- try(parse(text = x, keep.source = FALSE), silent = TRUE)
+  if (jaspBase::isTryError(expr) || length(expr) != 1L)
+    return(NA_real_)
+  val <- try(eval(expr, envir = .mmContrastEvalEnv), silent = TRUE)
+  if (jaspBase::isTryError(val) || !is.numeric(val) || length(val) != 1L)
+    return(NA_real_)
+  as.numeric(val)
+}
+
+.mmEscapeRegex <- function(x) {
+  gsub("([][{}()+*^$|\\\\?.])", "\\\\\\1", x)
+}
+
+.mmFormatStanovaLevel <- function(rawLabel, rawTermName) {
+  label <- trimws(as.character(rawLabel))
+  termNames <- strsplit(rawTermName, ":", fixed = TRUE)[[1]]
+  escapedTerms <- vapply(termNames, .mmEscapeRegex, character(1))
+
+  positions <- integer(0)
+  matchEnds <- integer(0)
+  searchFrom <- 1L
+  for (k in seq_along(termNames)) {
+    rest <- substr(label, searchFrom, nchar(label))
+    pattern <- if (searchFrom == 1L) {
+      paste0("^", escapedTerms[k], " ")
+    } else {
+      paste0("(?:, | )", escapedTerms[k], " ")
+    }
+    m <- regexpr(pattern, rest, perl = TRUE)
+    if (m[1] != -1L) {
+      startPos <- searchFrom + m[1] - 1L
+      endPos   <- startPos + attr(m, "match.length") - 1L
+      positions <- c(positions, startPos)
+      matchEnds <- c(matchEnds, endPos)
+      searchFrom <- endPos + 1L
+    }
+  }
+
+  if (length(positions) == 0L)
+    return(label)
+
+  levels <- character(length(positions))
+  for (k in seq_along(positions)) {
+    valStart <- matchEnds[k] + 1L
+    valEnd   <- if (k < length(positions)) positions[k + 1L] - 1L else nchar(label)
+    levels[k] <- trimws(substr(label, valStart, valEnd))
+  }
+
+  paste(levels, collapse = jaspBase::interactionSymbol)
+}
+
 .mmVariableNames      <- function(varName, variables) {
 
   if (varName == "(Intercept)")
@@ -2809,8 +2862,8 @@
   df    <- data.frame(x = val1, y = val2)
   base  <- ggplot2::ggplot(df, ggplot2::aes_string("x", "y"))
   graph <- base + do.call(ggplot2::geom_point, dots) +
-    ggplot2::scale_x_continuous(name = levels(plotData$samp$parameter)[1], breaks = jaspGraphs::getPrettyAxisBreaks(range(df$val1))) +
-    ggplot2::scale_y_continuous(name = levels(plotData$samp$parameter)[2], breaks = jaspGraphs::getPrettyAxisBreaks(range(df$val2)))
+    ggplot2::scale_x_continuous(name = levels(plotData$samp$parameter)[1], breaks = jaspGraphs::getPrettyAxisBreaks(range(df$x))) +
+    ggplot2::scale_y_continuous(name = levels(plotData$samp$parameter)[2], breaks = jaspGraphs::getPrettyAxisBreaks(range(df$y)))
 
   return(graph)
 }
