@@ -17,6 +17,13 @@
 # jaspMixedModels (development version)
 
 ## Fixed
+* Fixed several bugs in `MixedModelsCommon.R`:
+  * Bayesian diagnostic scatterplots now compute axis breaks from the plotted `x`/`y` columns instead of missing `val1`/`val2` columns.
+  * `.mmPlot` and `.mmTrends` now check for `"LMM"` instead of `"LMN"` when unwrapping Type II `full_model` lists.
+  * `.mmMarginalMeans` and `.mmTrends` now set `emmeans`'s `lmerTest.limit` option instead of `mmrTest.limit` when forcing df estimation.
+  * `.mmTrends` now checks `EMTresults` instead of `contrastsTrends` when reusing cached results.
+  * `.mmContrasts` now safely parses numeric and simple arithmetic contrast weights (reporting invalid entries instead of evaluating arbitrary expressions) and adds footnotes once per table instead of once per row.
+  * `.mmSummaryStanova` no longer overwrites `varName` across rows and now preserves interaction separators and spaces in factor level names.
 * Linear and Generalized Linear Mixed Models: unticking *Correlations* now also removes the correlations for factor random slopes. Previously, lme4's `||` syntax still estimated a correlated random effect for every level of the factor. The random slopes are now entered as their numeric contrast columns, as in `afex::mixed(expand_re = TRUE)`.
 
 
