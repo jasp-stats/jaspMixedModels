@@ -28,6 +28,7 @@ test_that(".rstanPlotScat computes finite axis breaks from df$x and df$y", {
 test_that(".mmPlot and .mmTrends unwrap Type II LMM full_model lists", {
   withr::local_options(lifecycle_verbosity = "quiet")
   withr::local_seed(1)
+  withr::local_options(afex.lmer_function = "lmerTest")
   data <- expand.grid(Worker = factor(1:6), Machine = factor(c("A", "B", "C")), rep = 1:3)
   data$x <- rnorm(nrow(data))
   data$y <- rnorm(nrow(data)) + as.numeric(data$Machine) + data$x
