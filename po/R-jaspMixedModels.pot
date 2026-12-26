@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: jaspMixedModels 0.96.4\n"
-"POT-Creation-Date: 2026-04-25 03:45\n"
+"Project-Id-Version: jaspMixedModels 0.96.4.2\n"
+"POT-Creation-Date: 2026-12-26 02:48\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -213,6 +213,9 @@ msgid "%s (slope)"
 msgstr ""
 
 msgid "contrasts"
+msgstr ""
+
+msgid "Invalid contrast weight in '%s'. Please enter numeric values or simple arithmetic expressions (e.g., 1/2)."
 msgstr ""
 
 msgid "Odds Ratio"

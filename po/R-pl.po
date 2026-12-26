@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspMixedModels 0.17.0\n"
-"POT-Creation-Date: 2026-02-28 03:23\n"
+"POT-Creation-Date: 2026-12-26 02:48\n"
 "PO-Revision-Date: 2025-08-07 23:01+0000\n"
 "Last-Translator: Shun Wang <shuonwang@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/jasp/"
@@ -257,6 +257,11 @@ msgstr "%s (nachylenie)"
 
 msgid "contrasts"
 msgstr "kontrasty"
+
+msgid ""
+"Invalid contrast weight in '%s'. Please enter numeric values or simple "
+"arithmetic expressions (e.g., 1/2)."
+msgstr ""
 
 msgid "Odds Ratio"
 msgstr "Iloraz szans"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspMixedModels 0.20.0\n"
-"POT-Creation-Date: 2026-02-28 03:23\n"
+"POT-Creation-Date: 2026-12-26 02:48\n"
 "PO-Revision-Date: 2025-10-07 21:02+0000\n"
 "Last-Translator: Hamza Yalçin <h.yalcin08@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/jasp/"
@@ -244,6 +244,11 @@ msgstr "%s (eğim)"
 
 msgid "contrasts"
 msgstr "zıtlık (karşıtlık)"
+
+msgid ""
+"Invalid contrast weight in '%s'. Please enter numeric values or simple "
+"arithmetic expressions (e.g., 1/2)."
+msgstr ""
 
 msgid "Odds Ratio"
 msgstr "Odds Oranı"

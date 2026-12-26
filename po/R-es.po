@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspMixedModels 0.15.0\n"
-"POT-Creation-Date: 2026-02-28 03:23\n"
+"POT-Creation-Date: 2026-12-26 02:48\n"
 "PO-Revision-Date: 2026-03-01 23:09+0000\n"
 "Last-Translator: ecadrian <ecadrian@hotmail.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
@@ -260,6 +260,11 @@ msgstr "%s (pendiente)"
 
 msgid "contrasts"
 msgstr "Contrastes"
+
+msgid ""
+"Invalid contrast weight in '%s'. Please enter numeric values or simple "
+"arithmetic expressions (e.g., 1/2)."
+msgstr ""
 
 msgid "Odds Ratio"
 msgstr "Razón de Probabilidades"
