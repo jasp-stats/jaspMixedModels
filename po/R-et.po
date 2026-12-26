@@ -1,0 +1,643 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspMixedModels 0.96.4\n"
+"POT-Creation-Date: 2026-04-25 03:45\n"
+"PO-Revision-Date: 2026-12-23 18:51+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/"
+"jaspmixedmodels-r/et/>\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid "The categorical fixed effect '%s' must have fewer levels than the overall number of observations."
+msgstr ""
+"Kategoriaalsel fikseeritud efektil '%s' peab olema vähem tasemeid kui on "
+"vaatlusi kokku."
+
+msgid "The random effects grouping factor '%s' must have fewer levels than the overall number of observations."
+msgstr ""
+"Juhuslike efektide rühmitaval faktoril '%s' peab olema vähem tasemeid kui on "
+"vaatlusi kokku."
+
+msgid "The number of iterations must be at least 2 iterations higher than the burnin"
+msgstr ""
+"Iteratsioonide arv peab olema sissetöötamise iteratsioonide arvust vähemalt "
+"2 võrra suurem"
+
+msgid "%s requires that the dependent variable is positive."
+msgstr "%s nõuab, et sõltuv tunnus oleks positiivne."
+
+msgid "%s requires that the dependent variable is an integer."
+msgstr "%s nõuab, et sõltuv tunnus oleks täisarv."
+
+msgid "%s requires that the dependent variable contains only two levels."
+msgstr "%s nõuab, et sõltuval tunnusel oleks ainult kaks taset."
+
+msgid "%s requires that the number of trials variable is an integer."
+msgstr "%s nõuab, et katsete arvu tunnus oleks täisarv."
+
+msgid "%s requires that the number of successes is lower that the number of trials."
+msgstr "%s nõuab, et õnnestumiste arv oleks katsete arvust väiksem."
+
+msgid "%s requires that the dependent variable is higher than 0 and lower than 1."
+msgstr "%s nõuab, et sõltuv tunnus oleks suurem kui 0 ja väiksem kui 1."
+
+msgid "%s requires that the dependent variable is either the number or proportion of successes out of the number of trials."
+msgstr ""
+"%s nõuab, et sõltuv tunnus oleks õnnestumiste arv või osakaal katsete arvust."
+
+msgid "At least one random effect needs to be specified for the '%1$s' random effect grouping factors.%2$s"
+msgstr ""
+"Juhuslike efektide rühmitava faktori '%1$s' jaoks tuleb määrata vähemalt üks "
+"juhuslik efekt.%2$s"
+
+msgid "Parametric bootstrap is not supported for %s family. Please use a different test method (e.g., likelihood ratio test)."
+msgstr ""
+"Parameetrilist bootstrapi ei toetata selle jaotuspere puhul: %s. Palun "
+"kasutage teist testimismeetodit (nt tõepärasuhte testi)."
+
+msgid "Mixed-effects models with a fixed intercept only are not supported for aggregated binomial family."
+msgstr ""
+"Ainult fikseeritud vabaliikmega segamudeleid koondatud binoomjaotuse pere "
+"puhul ei toetata."
+
+msgid "ANOVA Summary"
+msgstr "ANOVA kokkuvõte"
+
+msgid "Effect"
+msgstr "Efekt"
+
+msgid "df"
+msgstr "df"
+
+msgid "F"
+msgstr "F"
+
+msgid "ChiSq"
+msgstr "Hii-ruut"
+
+msgid "p"
+msgstr "p"
+
+msgid "p (bootstrap)"
+msgstr "p (bootstrap)"
+
+msgid "VS-MPR"
+msgstr "VS-MPR"
+
+msgid "VS-MPR (bootstrap)"
+msgstr "VS-MPR (bootstrap)"
+
+msgid "Warning:"
+msgstr "Hoiatus:"
+
+msgid "Note:"
+msgstr "Märkus:"
+
+msgid "III"
+msgstr "III"
+
+msgid "II"
+msgstr "II"
+
+msgid "'%1$s' level coded as success."
+msgstr "Tase '%1$s' on kodeeritud õnnestumiseks."
+
+msgid "Fit statistics"
+msgstr "Sobivusstatistikud"
+
+msgid "Deviance"
+msgstr "Hälbimus"
+
+msgid "Deviance (REML)"
+msgstr "Hälbimus (REML)"
+
+msgid "log Lik."
+msgstr "log-tõep."
+
+msgid "AIC"
+msgstr "AIC"
+
+msgid "BIC"
+msgstr "BIC"
+
+msgid "Sample sizes"
+msgstr "Valimi mahud"
+
+msgid "Observations"
+msgstr "Vaatlused"
+
+msgid "Levels of RE grouping factors"
+msgstr "Juhuslike efektide rühmitavate faktorite tasemed"
+
+msgid "Variance/Correlation Estimates"
+msgstr "Dispersiooni/korrelatsiooni hinnangud"
+
+msgid "%s: Variance Estimates"
+msgstr "%s: dispersiooni hinnangud"
+
+msgid "Term"
+msgstr "Liige"
+
+msgid "Std. Deviation"
+msgstr "Standardhälve"
+
+msgid "Variance"
+msgstr "Dispersioon"
+
+msgid "%s: Correlation Estimates"
+msgstr "%s: korrelatsiooni hinnangud"
+
+msgid "Residual Variance Estimates"
+msgstr "Jääkdispersiooni hinnangud"
+
+msgid "Random Effect Estimates"
+msgstr "Juhuslike efektide hinnangud"
+
+msgid "%s: Random Effect Estimates"
+msgstr "%s: juhuslike efektide hinnangud"
+
+msgid "Fixed Effects Estimates"
+msgstr "Fikseeritud efektide hinnangud"
+
+msgid "Estimate"
+msgstr "Hinnang"
+
+msgid "SE"
+msgstr "SE"
+
+msgid "t"
+msgstr "t"
+
+msgid "Plot"
+msgstr "Graafik"
+
+msgid "At least one random effects grouping factor needs to be selected in field 'Background data show'."
+msgstr ""
+"Väljal 'Taustaandmed näitavad' tuleb valida vähemalt üks juhuslike efektide "
+"rühmitav faktor."
+
+msgid "Factor levels need to be distinguished by at least one feature. Please, check one of the 'Distinguish factor levels' options."
+msgstr ""
+"Faktori tasemeid peab eristama vähemalt üks omadus. Palun märkige mõni "
+"jaotise 'Faktori tasemete eristamine' valikutest."
+
+msgid "Violin geom requires that the random effects grouping factors has at least 3 levels."
+msgstr ""
+"Viiulidiagrammi element nõuab, et juhuslike efektide rühmitavatel faktoritel "
+"oleks vähemalt 3 taset."
+
+msgid "Estimated Means"
+msgstr "Hinnatud keskmised"
+
+msgid "Estimated Means and Confidence Intervals"
+msgstr "Hinnatud keskmised ja usaldusvahemikud"
+
+msgid "Mean"
+msgstr "Keskmine"
+
+msgid "Lower"
+msgstr "Alumine"
+
+msgid "%s%% CI"
+msgstr "%s%% CI"
+
+msgid "Upper"
+msgstr "Ülemine"
+
+msgid "Cannot find function: %s"
+msgstr "Funktsiooni ei leitud: %s"
+
+msgid "Estimated Marginal Means"
+msgstr "Hinnatud marginaalsed keskmised"
+
+msgid "Row"
+msgstr "Rida"
+
+msgid "z"
+msgstr "z"
+
+msgid "Median"
+msgstr "Mediaan"
+
+msgid "%s%% HPD"
+msgstr "%s%% HPD"
+
+msgid "Estimated Trends"
+msgstr "Hinnatud trendid"
+
+msgid "%s (slope)"
+msgstr "%s (tõus)"
+
+msgid "contrasts"
+msgstr "kontrastid"
+
+msgid "Odds Ratio"
+msgstr "Šansside suhe"
+
+msgid "Ratio"
+msgstr "Suhe"
+
+msgid "The specified combination of factors does not produce an estimable model. A factor or combination of factors resulted in more levels than the effective sample size."
+msgstr ""
+"Määratud faktorite kombinatsioon ei anna hinnatavat mudelit. Faktoril või "
+"faktorite kombinatsioonil on rohkem tasemeid, kui on efektiivne valimi maht."
+
+msgid "Please, report the following error message at JASP GitHub %s"
+msgstr "Palun teatage järgmisest veateatest JASP-i GitHubis: %s"
+
+msgid "Fit Statistics"
+msgstr "Sobivusstatistikud"
+
+msgid "WAIC"
+msgstr "WAIC"
+
+msgid "SE (WAIC)"
+msgstr "SE (WAIC)"
+
+msgid "LOO"
+msgstr "LOO"
+
+msgid "SE (LOO)"
+msgstr "SE (LOO)"
+
+msgid "Model summary"
+msgstr "Mudeli kokkuvõte"
+
+msgid "%s (differences from intercept)"
+msgstr "%s (erinevused vabaliikmest)"
+
+msgid "%s (trend)"
+msgstr "%s (trend)"
+
+msgid "%s (marginal means)"
+msgstr "%s (marginaalsed keskmised)"
+
+msgid "Level"
+msgstr "Tase"
+
+msgid "R-hat"
+msgstr "R-hat"
+
+msgid "ESS (bulk)"
+msgstr "ESS (keskosa)"
+
+msgid "ESS (tail)"
+msgstr "ESS (saba)"
+
+msgid "The model could not be estimated. Please, check the options and dataset for errors."
+msgstr ""
+"Mudelit ei õnnestunud hinnata. Palun kontrollige, kas valikutes ja "
+"andmestikus on vigu."
+
+msgid "Sampling diagnostics"
+msgstr "Väljavõtmise diagnostika"
+
+msgid "Avg. autocorrelation"
+msgstr "Keskm. autokorrelatsioon"
+
+msgid "The following variables are a linear combination of each other, please, remove one of them from the analysis: %s"
+msgstr ""
+"Järgmised tunnused on üksteise lineaarkombinatsioonid; palun eemaldage üks "
+"neist analüüsist: %s"
+
+msgid "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with sum contrast coding. Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+msgstr ""
+"Vabaliige vastab (kaalumata) üldkeskmisele; iga k tasemega faktori puhul "
+"hinnatakse k - 1 parameetrit summakontrastide kodeeringuga. Seetõttu ei saa "
+"hinnanguid otse faktori tasemetega vastavusse seada. Faktori iga taseme / "
+"katseplaani lahtri hinnangute või nende erinevuste saamiseks kasutage "
+"hinnatud marginaalseid keskmisi."
+
+msgid "The intercept corresponds to the mean in the default factor category (factor level parameters are estimated with treatment contrast coding). Consequently, the estimates cannot be easily interepreted in the presence of interactions. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+msgstr ""
+"Vabaliige vastab faktori vaikekategooria keskmisele (faktori tasemete "
+"parameetreid hinnatakse töötluskontrastide kodeeringuga). Seetõttu ei ole "
+"hinnanguid interaktsioonide olemasolul lihtne tõlgendada. Faktori iga "
+"taseme / katseplaani lahtri hinnangute või nende erinevuste saamiseks "
+"kasutage hinnatud marginaalseid keskmisi."
+
+msgid "The intercept corresponds to the (unweighted) grand mean; for each factor with k levels, k - 1 parameters are estimated with orthonormal coding proposed by Rouder et al. (2012). Consequently, the estimates cannot be directly mapped to factor levels. Use estimated marginal means for obtaining estimates for each factor level/design cell or their differences."
+msgstr ""
+"Vabaliige vastab (kaalumata) üldkeskmisele; iga k tasemega faktori puhul "
+"hinnatakse k - 1 parameetrit ortonormaalse kodeeringuga, mille pakkusid "
+"välja Rouder jt (2012). Seetõttu ei saa hinnanguid otse faktori tasemetega "
+"vastavusse seada. Faktori iga taseme / katseplaani lahtri hinnangute või "
+"nende erinevuste saamiseks kasutage hinnatud marginaalseid keskmisi."
+
+msgid "Model fit is singular. Specified random effects parameters (random intercepts and random slopes) cannot be estimated from the available data. Carefully reduce the random effects structure, but this practice might inflate the reported p-value, and invalidates the analysis."
+msgstr ""
+"Mudeli sobitus on singulaarne. Määratud juhuslike efektide parameetreid "
+"(juhuslikke vabaliikmeid ja juhuslikke tõuse) ei saa olemasolevate andmete "
+"põhjal hinnata. Lihtsustage ettevaatlikult juhuslike efektide struktuuri, "
+"kuid arvestage, et see võib esitatud p-väärtust moonutada ja muudab analüüsi "
+"kehtetuks."
+
+msgid "Vovk-Sellke Maximum <em>p</em>-Ratio: Based on a two-sided <em>p</em>-value, the maximum possible odds in favor of H%1$s over H%2$s equals 1/(-e <em>p</em> log(<em>p</em>)) for <em>p</em> %3$s .37 (Sellke, Bayarri, & Berger, 2001)."
+msgstr ""
+"Vovk-Sellke maksimaalne <em>p</em>-suhe: kahepoolse <em>p</em>-väärtuse "
+"põhjal on suurimad võimalikud šansid H%1$s kasuks võrreldes H%2$s-ga 1/(-e "
+"<em>p</em> log(<em>p</em>)), kui <em>p</em> %3$s 0,37 (Sellke, Bayarri ja "
+"Berger, 2001)."
+
+msgid "Numerical problems with the maximum-likelihood estimate (e.g., gradients too large). This may indicate that the specified random effects parameters (random intercepts and random slopes) cannot be estimated from the available data. Consider carefully reducing the random effects structure, but be aware this may induce unknown risks of anti-conservative results (i.e., p-values might be lower than nominal)."
+msgstr ""
+"Suurima tõepära hinnanguga on numbrilisi probleeme (nt gradiendid on liiga "
+"suured). See võib viidata, et määratud juhuslike efektide parameetreid "
+"(juhuslikke vabaliikmeid ja juhuslikke tõuse) ei saa olemasolevate andmete "
+"põhjal hinnata. Kaaluge ettevaatlikult juhuslike efektide struktuuri "
+"lihtsustamist, kuid arvestage, et sellega võib kaasneda teadmata suurusega "
+"risk saada antikonservatiivsed tulemused (st p-väärtused võivad olla "
+"nominaalsetest väiksemad)."
+
+msgid "Estimation of degrees of freedom disabled (i.e., asymptotic results shown), because the number of observations is large. To force estimation, check corresponding option."
+msgstr ""
+"Vabadusastmete hindamine on välja lülitatud (st näidatakse asümptootilisi "
+"tulemusi), sest vaatluste arv on suur. Hindamise sundimiseks märkige vastav "
+"valik."
+
+msgid "Results are on the response scale."
+msgstr "Tulemused on vastuse skaalal."
+
+msgid "Results are not on the response scale and might be misleading."
+msgstr "Tulemused ei ole vastuse skaalal ja võivad olla eksitavad."
+
+msgid "Type %s Sum of Squares"
+msgstr "%s tüüpi ruutude summa"
+
+msgid "This analysis requires at least one random effects grouping factor to run."
+msgstr ""
+"Selle analüüsi käivitamiseks on vaja vähemalt üht juhuslike efektide "
+"rühmitavat faktorit."
+
+msgid "The 'Binomial (aggregated)' family requires the 'Number of trials' to be specified to run."
+msgstr ""
+"Jaotuspere 'Binoomjaotus (koondatud)' käivitamiseks tuleb määrata 'Katsete "
+"arv'."
+
+msgid "P-values correspond to test of null hypothesis against %s."
+msgstr "P-väärtused vastavad nullhüpoteesi testile alternatiivi %s vastu."
+
+msgid "Results are averaged over the levels of: %s."
+msgstr "Tulemused on keskmistatud üle järgmiste tasemete: %s."
+
+msgid "Bernoulli"
+msgstr "Bernoulli"
+
+msgid "binomial"
+msgstr "binoomjaotus"
+
+msgid "Gaussian"
+msgstr "Normaaljaotus"
+
+msgid "gamma"
+msgstr "gamma"
+
+msgid "inverseGaussian"
+msgstr "pöördnormaaljaotus"
+
+msgid "poisson"
+msgstr "Poissoni jaotus"
+
+msgid "negative binomial"
+msgstr "negatiivne binoomjaotus"
+
+msgid "beta"
+msgstr "beeta"
+
+msgid "Generalized linear mixed model with %1$s family and %2$s link function."
+msgstr ""
+"Üldistatud lineaarne segamudel, jaotuspere: %1$s, seosefunktsioon: %2$s."
+
+msgid "Satterthwaite"
+msgstr "Satterthwaite"
+
+msgid "Kenward-Roger"
+msgstr "Kenward-Roger"
+
+msgid "likelihood ratio tests"
+msgstr "tõepärasuhte testid"
+
+msgid "parametric bootstrap"
+msgstr "parameetriline bootstrap"
+
+msgid "Model terms tested with %s method."
+msgstr "Mudeli liikmete testimise meetod: %s."
+
+msgid "P-values are not adjusted."
+msgstr "P-väärtusi pole korrigeeritud."
+
+msgid "Holm"
+msgstr "Holm"
+
+msgid "Homel"
+msgstr "Homel"
+
+msgid "Hochberg"
+msgstr "Hochberg"
+
+msgid "Multivariate-t"
+msgstr "Mitmemõõtmeline t"
+
+msgid "Tukey"
+msgstr "Tukey"
+
+msgid "Benjamini-Hochberg"
+msgstr "Benjamini-Hochberg"
+
+msgid "Benjamini-Yekutieli"
+msgstr "Benjamini-Yekutieli"
+
+msgid "Scheffé"
+msgstr "Scheffé"
+
+msgid "Sidak"
+msgstr "Sidak"
+
+msgid "Dunnett"
+msgstr "Dunnett"
+
+msgid "Bonferroni"
+msgstr "Bonferroni"
+
+msgid "P-values are adjusted using %s adjustment."
+msgstr "P-väärtused on korrigeeritud meetodiga %s."
+
+msgid "Inference possibly unreliable -- MCMC chains might not have converged; R-hat cannot be computed for all parameters due too few distinct samples. Please re-scale the variables or increase 'Iterations', or 'Adapt delta' in the Options section."
+msgstr ""
+"Järeldused võivad olla ebausaldusväärsed – MCMC-ahelad ei pruugi olla "
+"koondunud; R-hat-i ei saa kõigi parameetrite jaoks arvutada, sest erinevaid "
+"väljavõtteid on liiga vähe. Palun skaleerige tunnused uuesti või suurendage "
+"jaotises Valikud väärtust 'Iteratsioonid' või 'Adapt delta'."
+
+msgid "Inference possibly unreliable -- MCMC chains might not have converged; The largest R-hat is %.3f > 1.01. To lower R-hat please increase 'Iterations', or 'Adapt delta' in the Options section."
+msgstr ""
+"Järeldused võivad olla ebausaldusväärsed – MCMC-ahelad ei pruugi olla "
+"koondunud; suurim R-hat on %.3f > 1,01. R-hat-i vähendamiseks suurendage "
+"jaotises Valikud väärtust 'Iteratsioonid' või 'Adapt delta'."
+
+msgid "Inference possibly unreliable -- MCMC chains might not have converged; Effective Sample Size (ESS) cannot be computed for all parameters due too few distinct samples. Please re-scale the variables or increase 'Iterations', or 'Adapt delta' in the Options section."
+msgstr ""
+"Järeldused võivad olla ebausaldusväärsed – MCMC-ahelad ei pruugi olla "
+"koondunud; efektiivset valimi mahtu (ESS) ei saa kõigi parameetrite jaoks "
+"arvutada, sest erinevaid väljavõtteid on liiga vähe. Palun skaleerige "
+"tunnused uuesti või suurendage jaotises Valikud väärtust 'Iteratsioonid' või "
+"'Adapt delta'."
+
+msgid "Low estimation accuracy -- The smallest Effective Sample Size (ESS) is %1$.2f < %2$1.0f. To increase accuracy please increase 'Iterations', or 'Adapt delta' in the Options section."
+msgstr ""
+"Hinnangute täpsus on väike – väikseim efektiivne valimi maht (ESS) on %1$.2f "
+"< %2$1.0f. Täpsuse suurendamiseks suurendage jaotises Valikud väärtust "
+"'Iteratsioonid' või 'Adapt delta'."
+
+msgid "The model was fitted using restricted maximum likelihood. Please note that models with different fixed effects cannot be compared when REML is used. To use ML, switch 'Test method' to 'Likelihood ratio tests'."
+msgstr ""
+"Mudel sobitati kitsendatud suurima tõepära meetodiga. Pange tähele, et REML-"
+"i kasutamisel ei saa võrrelda erinevate fikseeritud efektidega mudeleid. ML-"
+"i kasutamiseks valige 'Testimismeetod' väärtuseks 'Tõepärasuhte testid'."
+
+msgid "The model was fitted using maximum likelihood."
+msgstr "Mudel sobitati suurima tõepära meetodiga."
+
+msgid "The optimizer failed to find a solution. Probably due to quasi-separation in the data. Try removing some of the predictors."
+msgstr ""
+"Optimeerija ei leidnud lahendit. Tõenäoliselt on põhjuseks andmete "
+"kvaasieraldatus. Proovige mõni prediktor eemaldada."
+
+msgid "The optimizer failed to find a solution. Probably due to quasi-separation in the data or an overly complex model structure. Try removing some of the predictors."
+msgstr ""
+"Optimeerija ei leidnud lahendit. Tõenäoliselt on põhjuseks andmete "
+"kvaasieraldatus või liiga keerukas mudeli struktuur. Proovige mõni prediktor "
+"eemaldada."
+
+msgid "The optimizer failed to find a solution due to invalid starting values. (JASP currently does not support specifying different starting values.)"
+msgstr ""
+"Optimeerija ei leidnud sobimatute algväärtuste tõttu lahendit. (JASP ei "
+"toeta praegu teistsuguste algväärtuste määramist.)"
+
+msgid "The optimizer failed to find a solution. Probably due to scaling issues quasi-separation in the data. Try rescaling or removing some of the predictors."
+msgstr ""
+"Optimeerija ei leidnud lahendit. Tõenäoliselt on põhjuseks "
+"skaleerimisprobleemid või andmete kvaasieraldatus. Proovige mõni prediktor "
+"teisiti skaleerida või eemaldada."
+
+msgid "The optimizer failed to find a solution in the specified number of iterations. (JASP currently does not support modifying the optimizer settings.)"
+msgstr ""
+"Optimeerija ei leidnud määratud arvu iteratsioonidega lahendit. (JASP ei "
+"toeta praegu optimeerija seadete muutmist.)"
+
+msgid "The model formula is probably too long. Try shortening variable names."
+msgstr ""
+"Mudeli valem on tõenäoliselt liiga pikk. Proovige tunnuste nimesid lühendada."
+
+msgid "The Kenward-Roger degrees of freedom approximation failed because the variance-covariance matrix is singular. This can happen with overly complex models or when the model structure does not support this method. Try using asymptotic degrees of freedom instead."
+msgstr ""
+"Vabadusastmete Kenward-Rogeri lähendus ebaõnnestus, sest dispersiooni-"
+"kovariatsioonimaatriks on singulaarne. See võib juhtuda liiga keerukate "
+"mudelite korral või siis, kui mudeli struktuur seda meetodit ei toeta. "
+"Proovige selle asemel kasutada asümptootilisi vabadusastmeid."
+
+msgid "The following variable is used as a random effects grouping factor: %s."
+msgid_plural "The following variables are used as random effects grouping factors: %s."
+msgstr[0] ""
+"Järgmist tunnust kasutatakse juhuslike efektide rühmitava faktorina: %s."
+msgstr[1] ""
+"Järgmisi tunnuseid kasutatakse juhuslike efektide rühmitavate faktoritena: "
+"%s."
+
+msgid "All random slopes involving ‘%1$s’ have been removed for the random effects grouping factor ‘%2$s’. -- Factor %3$s does not vary within the levels of random effects grouping factor '%4$s'."
+msgid_plural "All random slopes involving ‘%1$s’ have been removed for the random effects grouping factor ‘%2$s’. -- Factors %3$s do not vary within the levels of random effects grouping factor '%4$s'."
+msgstr[0] ""
+"Juhuslike efektide rühmitavast faktorist ‘%2$s’ on eemaldatud kõik "
+"juhuslikud tõusud, mis hõlmavad tunnust ‘%1$s’. – Faktor %3$s ei varieeru "
+"juhuslike efektide rühmitava faktori '%4$s' tasemete sees."
+msgstr[1] ""
+"Juhuslike efektide rühmitavast faktorist ‘%2$s’ on eemaldatud kõik "
+"juhuslikud tõusud, mis hõlmavad tunnust ‘%1$s’. – Faktorid %3$s ei varieeru "
+"juhuslike efektide rühmitava faktori '%4$s' tasemete sees."
+
+msgid "Random slope of ‘%1$s’ for the random effects grouping factor ‘%2$s’ removed -- Too few observations to estimate random slope of '%3$s' for random effects grouping factor '%4$s'."
+msgid_plural "Random slopes of ‘%1$s’ for the random effects grouping factor ‘%2$s’ removed -- Too few observations to estimate random slopes of '%3$s' for random effects grouping factor '%4$s'."
+msgstr[0] ""
+"Juhuslike efektide rühmitavast faktorist ‘%2$s’ on eemaldatud juhuslik tõus "
+"‘%1$s’ – vaatlusi on liiga vähe, et hinnata juhuslikku tõusu '%3$s' "
+"juhuslike efektide rühmitava faktori '%4$s' jaoks."
+msgstr[1] ""
+"Juhuslike efektide rühmitavast faktorist ‘%2$s’ on eemaldatud juhuslikud "
+"tõusud ‘%1$s’ – vaatlusi on liiga vähe, et hinnata juhuslikke tõuse '%3$s' "
+"juhuslike efektide rühmitava faktori '%4$s' jaoks."
+
+msgid "Lower order random effects terms need to be specified in presence of the higher order random effects terms. Therefore, the following random effects term was added to the '%1$s' random effects grouping factor: '%2$s.'"
+msgid_plural "Lower order random effects terms need to be specified in presence of the higher order random effects terms. Therefore, the following random effects terms were added to the '%1$s' random effects grouping factor: '%2$s.'"
+msgstr[0] ""
+"Kõrgemat järku juhuslike efektide liikmete olemasolul tuleb määrata ka "
+"madalamat järku juhuslike efektide liikmed. Seetõttu lisati juhuslike "
+"efektide rühmitavale faktorile '%1$s' järgmine juhusliku efekti liige: "
+"'%2$s.'"
+msgstr[1] ""
+"Kõrgemat järku juhuslike efektide liikmete olemasolul tuleb määrata ka "
+"madalamat järku juhuslike efektide liikmed. Seetõttu lisati juhuslike "
+"efektide rühmitavale faktorile '%1$s' järgmised juhuslike efektide liikmed: "
+"'%2$s.'"
+
+msgid "%i observation was removed due to missing values."
+msgid_plural "%i observations were removed due to missing values."
+msgstr[0] "Puuduvate väärtuste tõttu eemaldati %i vaatlus."
+msgstr[1] "Puuduvate väärtuste tõttu eemaldati %i vaatlust."
+
+msgid "The Hamiltonian Monte Carlo procedure might be invalid -- There was %i divergent transition after warmup. This can be solved by carefully increasing 'Adapt delta' until there are no divergent transitions."
+msgid_plural "The Hamiltonian Monte Carlo procedure might be invalid -- There were %i divergent transitions after warmup. This can be solved by carefully increasing 'Adapt delta' until there are no divergent transitions."
+msgstr[0] ""
+"Hamiltoni Monte Carlo protseduur võib olla kehtetu – pärast soojendusfaasi "
+"esines %i divergentne üleminek. Selle lahendamiseks suurendage "
+"ettevaatlikult väärtust 'Adapt delta', kuni divergentseid üleminekuid enam "
+"ei esine."
+msgstr[1] ""
+"Hamiltoni Monte Carlo protseduur võib olla kehtetu – pärast soojendusfaasi "
+"esines %i divergentset üleminekut. Selle lahendamiseks suurendage "
+"ettevaatlikult väärtust 'Adapt delta', kuni divergentseid üleminekuid enam "
+"ei esine."
+
+msgid "Bayesian Fraction of Missing Information (BFMI) that was too low in %i chain indicating that the posterior distribution was not explored efficiently. Try increasing number of 'Burnin' and 'Iterations'."
+msgid_plural "Bayesian Fraction of Missing Information (BFMI) that was too low in %i chains indicating that the posterior distribution was not explored efficiently. Try increasing number of 'Burnin' and 'Iterations'."
+msgstr[0] ""
+"Puuduva informatsiooni Bayesi osa (BFMI) oli %i ahelas liiga väike, mis "
+"näitab, et järeljaotust ei uuritud tõhusalt. Proovige suurendada väärtusi "
+"'Sissetöötamine' ja 'Iteratsioonid'."
+msgstr[1] ""
+"Puuduva informatsiooni Bayesi osa (BFMI) oli %i ahelas liiga väike, mis "
+"näitab, et järeljaotust ei uuritud tõhusalt. Proovige suurendada väärtusi "
+"'Sissetöötamine' ja 'Iteratsioonid'."
+
+msgid "The Hamiltonian Monte Carlo procedure might be inefficient -- %i transition exceeded the maximum tree depth. This can be solved by carefully increasing 'Maximum tree depth'."
+msgid_plural "The Hamiltonian Monte Carlo procedure might be inefficient -- %i transitions exceeded the maximum tree depth. This can be solved by carefully increasing 'Maximum tree depth'."
+msgstr[0] ""
+"Hamiltoni Monte Carlo protseduur võib olla ebatõhus – %i üleminek ületas "
+"maksimaalse puu sügavuse. Selle lahendamiseks suurendage ettevaatlikult "
+"väärtust 'Maksimaalne puu sügavus'."
+msgstr[1] ""
+"Hamiltoni Monte Carlo protseduur võib olla ebatõhus – %i üleminekut ületas "
+"maksimaalse puu sügavuse. Selle lahendamiseks suurendage ettevaatlikult "
+"väärtust 'Maksimaalne puu sügavus'."
+
+msgid "WAIC estimate unreliable -- There was %1.0f p_waic estimate larger than 0.4. We recommend using LOO instead."
+msgid_plural "WAIC estimate unreliable -- There were %1.0f p_waic estimates larger than 0.4. We recommend using LOO instead."
+msgstr[0] ""
+"WAIC-i hinnang on ebausaldusväärne – %1.0f p_waic hinnang on suurem kui 0,4. "
+"Soovitame selle asemel kasutada LOO-d."
+msgstr[1] ""
+"WAIC-i hinnang on ebausaldusväärne – %1.0f p_waic hinnangut on suuremad kui "
+"0,4. Soovitame selle asemel kasutada LOO-d."
+
+msgid "LOO estimate unreliable -- There was %1.0f observation with the shape parameter (k) of the generalized Pareto distribution higher than 0.5."
+msgid_plural "LOO estimate unreliable -- There were %1.0f observations with the shape parameter (k) of the generalized Pareto distribution higher than 0.5."
+msgstr[0] ""
+"LOO hinnang on ebausaldusväärne – %1.0f vaatluse puhul oli üldistatud Pareto "
+"jaotuse kujuparameeter (k) suurem kui 0,5."
+msgstr[1] ""
+"LOO hinnang on ebausaldusväärne – %1.0f vaatluse puhul oli üldistatud Pareto "
+"jaotuse kujuparameeter (k) suurem kui 0,5."
