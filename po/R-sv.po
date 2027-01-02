@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspMixedModels 0.96.4\n"
 "POT-Creation-Date: 2026-12-26 02:48\n"
-"PO-Revision-Date: 2027-01-02 09:15+0000\n"
+"PO-Revision-Date: 2027-01-02 09:20+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -89,7 +89,7 @@ msgid "ANOVA Summary"
 msgstr "ANOVA-sammanfattning"
 
 msgid "Effect"
-msgstr ""
+msgstr "Effekt"
 
 msgid "df"
 msgstr ""
@@ -194,7 +194,7 @@ msgid "t"
 msgstr "t"
 
 msgid "Plot"
-msgstr ""
+msgstr "Diagram"
 
 msgid ""
 "At least one random effects grouping factor needs to be selected in field "
@@ -239,13 +239,13 @@ msgid "Cannot find function: %s"
 msgstr "Hittar inte funktionen: %s"
 
 msgid "Estimated Marginal Means"
-msgstr ""
+msgstr "Skattade marginalmedelvärden"
 
 msgid "Row"
 msgstr "Rad"
 
 msgid "z"
-msgstr ""
+msgstr "z"
 
 msgid "Median"
 msgstr ""
