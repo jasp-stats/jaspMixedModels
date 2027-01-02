@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspMixedModels 0.96.4\n"
 "POT-Creation-Date: 2026-12-26 02:48\n"
-"PO-Revision-Date: 2027-01-02 10:47+0000\n"
+"PO-Revision-Date: 2027-01-02 10:48+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -119,7 +119,7 @@ msgid "Note:"
 msgstr "Anmärkning:"
 
 msgid "III"
-msgstr ""
+msgstr "III"
 
 msgid "II"
 msgstr "II"
@@ -164,7 +164,7 @@ msgid "Term"
 msgstr "Term"
 
 msgid "Std. Deviation"
-msgstr ""
+msgstr "Standardavvikelse"
 
 msgid "Variance"
 msgstr "Varians"
@@ -288,10 +288,10 @@ msgid "Please, report the following error message at JASP GitHub %s"
 msgstr "Rapportera följande felmeddelande på JASPs GitHub-sida %s"
 
 msgid "Fit Statistics"
-msgstr ""
+msgstr "Anpassningsmått"
 
 msgid "WAIC"
-msgstr ""
+msgstr "WAIC"
 
 msgid "SE (WAIC)"
 msgstr "Medelfel (WAIC)"
@@ -303,7 +303,7 @@ msgid "SE (LOO)"
 msgstr "Medelfel (LOO)"
 
 msgid "Model summary"
-msgstr ""
+msgstr "Modellsammanfattning"
 
 msgid "%s (differences from intercept)"
 msgstr "%s (skillnader från interceptet)"
@@ -321,10 +321,10 @@ msgid "R-hat"
 msgstr "R-hat"
 
 msgid "ESS (bulk)"
-msgstr ""
+msgstr "Effektiv stickprovsstorlek (mitt)"
 
 msgid "ESS (tail)"
-msgstr ""
+msgstr "Effektiv stickprovsstorlek (svansar)"
 
 msgid ""
 "The model could not be estimated. Please, check the options and dataset for "
@@ -459,7 +459,7 @@ msgid "Results are averaged over the levels of: %s."
 msgstr "Resultaten har medelvärdesbildats över nivåerna av: %s."
 
 msgid "Bernoulli"
-msgstr ""
+msgstr "Bernoulli"
 
 msgid "binomial"
 msgstr "binomial"
