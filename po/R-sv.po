@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspMixedModels 0.96.4\n"
 "POT-Creation-Date: 2026-12-26 02:48\n"
-"PO-Revision-Date: 2027-01-02 09:09+0000\n"
+"PO-Revision-Date: 2027-01-02 09:15+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -107,7 +107,7 @@ msgid "p (bootstrap)"
 msgstr "p (bootstrap)"
 
 msgid "VS-MPR"
-msgstr ""
+msgstr "VS-MPR"
 
 msgid "VS-MPR (bootstrap)"
 msgstr "VS-MPR (bootstrap)"
@@ -116,13 +116,13 @@ msgid "Warning:"
 msgstr ""
 
 msgid "Note:"
-msgstr ""
+msgstr "Anmärkning:"
 
 msgid "III"
 msgstr ""
 
 msgid "II"
-msgstr ""
+msgstr "II"
 
 msgid "'%1$s' level coded as success."
 msgstr "Nivån ”%1$s” kodas som lyckat utfall."
@@ -131,13 +131,13 @@ msgid "Fit statistics"
 msgstr "Anpassningsmått"
 
 msgid "Deviance"
-msgstr ""
+msgstr "Devians"
 
 msgid "Deviance (REML)"
 msgstr "Devians (REML)"
 
 msgid "log Lik."
-msgstr ""
+msgstr "Log-likelihood"
 
 msgid "AIC"
 msgstr "AIC"
@@ -146,10 +146,10 @@ msgid "BIC"
 msgstr "BIC"
 
 msgid "Sample sizes"
-msgstr ""
+msgstr "Stickprovsstorlekar"
 
 msgid "Observations"
-msgstr ""
+msgstr "Observationer"
 
 msgid "Levels of RE grouping factors"
 msgstr "Nivåer i grupperingsfaktorer för slumpmässiga effekter"
@@ -161,7 +161,7 @@ msgid "%s: Variance Estimates"
 msgstr "%s: variansskattningar"
 
 msgid "Term"
-msgstr ""
+msgstr "Term"
 
 msgid "Std. Deviation"
 msgstr ""
@@ -242,7 +242,7 @@ msgid "Estimated Marginal Means"
 msgstr ""
 
 msgid "Row"
-msgstr ""
+msgstr "Rad"
 
 msgid "z"
 msgstr ""
@@ -270,7 +270,7 @@ msgstr ""
 "uttryck (t.ex. 1/2)."
 
 msgid "Odds Ratio"
-msgstr ""
+msgstr "Oddskvot"
 
 msgid "Ratio"
 msgstr ""
@@ -334,7 +334,7 @@ msgstr ""
 "eller datamängden."
 
 msgid "Sampling diagnostics"
-msgstr ""
+msgstr "Samplingsdiagnostik"
 
 msgid "Avg. autocorrelation"
 msgstr "Genomsnittlig autokorrelation"
@@ -468,7 +468,7 @@ msgid "Gaussian"
 msgstr ""
 
 msgid "gamma"
-msgstr ""
+msgstr "gamma"
 
 msgid "inverseGaussian"
 msgstr "invers gaussisk"
@@ -480,7 +480,7 @@ msgid "negative binomial"
 msgstr "negativ binomial"
 
 msgid "beta"
-msgstr ""
+msgstr "beta"
 
 msgid "Generalized linear mixed model with %1$s family and %2$s link function."
 msgstr ""
@@ -503,40 +503,40 @@ msgid "Model terms tested with %s method."
 msgstr "Modelltermerna testas med metoden %s."
 
 msgid "P-values are not adjusted."
-msgstr ""
+msgstr "p-värdena är inte justerade."
 
 msgid "Holm"
-msgstr ""
+msgstr "Holm"
 
 msgid "Homel"
-msgstr ""
+msgstr "Hommel"
 
 msgid "Hochberg"
-msgstr ""
+msgstr "Hochberg"
 
 msgid "Multivariate-t"
-msgstr ""
+msgstr "Multivariat t"
 
 msgid "Tukey"
-msgstr ""
+msgstr "Tukey"
 
 msgid "Benjamini-Hochberg"
-msgstr ""
+msgstr "Benjamini–Hochberg"
 
 msgid "Benjamini-Yekutieli"
-msgstr ""
+msgstr "Benjamini–Yekutieli"
 
 msgid "Scheffé"
-msgstr ""
+msgstr "Scheffé"
 
 msgid "Sidak"
-msgstr ""
+msgstr "Šidák"
 
 msgid "Dunnett"
-msgstr ""
+msgstr "Dunnett"
 
 msgid "Bonferroni"
-msgstr ""
+msgstr "Bonferroni"
 
 msgid "P-values are adjusted using %s adjustment."
 msgstr ""
